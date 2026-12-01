@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavve Golf — Yoonjee Kang</title>
+<meta name="description" content="Case study: launching a live golf hub inside Wavve, with real-time tournament data and highlight clips.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=Inter:wght@400;500&amp;display=swap">
+<style>
+.yk-ico-moon{display:none}.yk-light .yk-ico-sun{display:none}.yk-light .yk-ico-moon{display:inline}
+.yk-theme{--bg:#0E1014;--head:rgba(14,16,20,0.85);--fg:#F1F3F6;--fg-hi:#FFFFFF;--body:#A3A8B2;--meta:#737985;--dim:#5A606B;--line:#1F232A;--border:#272B33;--btn:#3A3F48;--card:#171A20;--muted:#8A909B;transition:background-color 250ms ease,color 250ms ease}
+.yk-theme.yk-light{--bg:#F7F7F5;--head:rgba(247,247,245,0.85);--fg:#14161A;--fg-hi:#000000;--body:#4A4F58;--meta:#686D77;--dim:#8A9099;--line:#E4E5E8;--border:#DADCE0;--btn:#C4C7CD;--card:#FFFFFF;--muted:#686D77}
+.yk-light .yk-about-art img{filter:invert(1)}
+.yk-theme{zoom:0.8;min-height:125vh!important}
+@media (max-width: 640px){.yk-theme{zoom:0.9;min-height:112vh!important}}
+.yk-tt:hover{opacity:0.7}
+body{margin:0;background:#0E1014}
+a{color:var(--fg)}a:hover{color:var(--fg-hi)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.yk-col8>*{max-width:calc((100% - 264px) / 12 * 8 + 168px)}
+@media (max-width: 860px){
+  .yk-grid2,.yk-meta{grid-template-columns:minmax(0,1fr)!important}
+  .yk-phase{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+}
+@media (max-width: 640px){
+  .yk-pad{padding-left:16px!important;padding-right:16px!important}
+}
+</style>
+</head>
+<body>
+<div id="yk-root" class="yk-theme" style="background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.7; min-height: 100vh">
+
+  <header style="border-bottom: 1px solid var(--line)">
+    <div class="yk-pad" style="max-width: 1120px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 22px; color: var(--fg); text-decoration: none">YK</a>
+      <div style="display: flex; align-items: center; gap: 24px">
+        <a href="index.html" style="font-size: 15px; color: var(--body); text-decoration: none">← Contents</a>
+        <button type="button" id="yk-tt" class="yk-tt" aria-label="Switch to light mode" style="background: none; border: 0; color: var(--fg); width: 44px; height: 44px; border-radius: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; flex: none"><svg class="yk-ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="yk-ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Title -->
+    <section class="yk-pad yk-col8" aria-labelledby="cs-title" style="max-width: 1120px; margin: 0 auto; padding: 128px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+      <span style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Chapter IV · Case study</span>
+      <h1 id="cs-title" style="margin: 0; font-family: 'Helvetica Now Display', 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(48px, 7vw, 76px); line-height: 1.05">Wavve Golf</h1>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 1.4; color: var(--fg)">A golf hub inside an OTT app, built for viewers who leave the game on.</p>
+      <p style="margin: 0; color: var(--body)">Golf was a new vertical for Wavve. I led the launch of a golf hub for the KLPGA and KPGA tours: live channels, real-time tournament data, and highlight clips. Three months from kickoff to the season opener.</p>
+    </section>
+
+    <!-- Meta -->
+    <section class="yk-pad yk-col8" aria-label="Project details" style="max-width: 1120px; margin: 0 auto; padding: 0 32px 64px">
+      <dl class="yk-meta" style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--line); padding-top: 24px">
+        <div><dt style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Role</dt><dd style="margin: 4px 0 0; color: var(--fg)">Product &amp; Design Lead</dd></div>
+        <div><dt style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Timeline</dt><dd style="margin: 4px 0 0; color: var(--fg)">Jan – Jun 2026</dd></div>
+        <div><dt style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Platforms</dt><dd style="margin: 4px 0 0; color: var(--fg)">Mobile app, PC, TV</dd></div>
+      </dl>
+    </section>
+
+    <!-- The challenge -->
+    <section class="yk-pad yk-col8" aria-labelledby="challenge-title" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; gap: 24px">
+      <h2 id="challenge-title" style="margin: 0; font-family: 'Helvetica Now Display', 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; font-weight: 500; letter-spacing: -0.01em; font-size: 36px; line-height: 1.15">The challenge</h2>
+      <ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; color: var(--body)">
+        <li><span style="color: var(--fg)">New vertical, fixed deadline.</span> Live before the domestic season opener, Apr 2.</li>
+        <li><span style="color: var(--fg)">Lean-back viewers.</span> They leave the game on and look up for the decisive moments. They need rank and score, not stats.</li>
+        <li><span style="color: var(--fg)">Three platforms at once.</span> Mobile, PC, and TV, with tournament data from a third party.</li>
+        <li><span style="color: var(--fg)">No fixed end time.</span> Playoffs run past the scheduled slot.</li>
+      </ul>
+    </section>
+
+    <!-- My contribution -->
+    <section class="yk-pad yk-col8" aria-labelledby="contrib-title" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; gap: 24px">
+      <h2 id="contrib-title" style="margin: 0; font-family: 'Helvetica Now Display', 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; font-weight: 500; letter-spacing: -0.01em; font-size: 36px; line-height: 1.15">My contribution</h2>
+      <ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; color: var(--body)">
+        <li><span style="color: var(--fg)">Roadmap.</span> Goals and a four-phase release plan timed to the tour calendar.</li>
+        <li><span style="color: var(--fg)">Launch without a release.</span> Phase 1 ran on the existing hub to prove live stability first.</li>
+        <li><span style="color: var(--fg)">Data scope.</span> Schedule, leaderboard, pairings via a third-party API. Round detail and cumulative ranking cut.</li>
+        <li><span style="color: var(--fg)">Clips.</span> A new content type: four clip types, a ranking band, YouTube distribution.</li>
+        <li><span style="color: var(--fg)">Playoff fix.</span> Rebroadcast rights secured through the content team, manual operator assigned. No repeat.</li>
+        <li><span style="color: var(--fg)">Delivery.</span> Live before the opener. Full scope by Jun 11.</li>
+      </ul>
+    </section>
+
+    <!-- Flow -->
+    <section class="yk-pad" aria-label="User flow" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 128px">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+        <img src="assets/wavve-golf-flow.webp" alt="User flow: golf hub, tour pages, live detail, leaderboard, and player scorecards" style="display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 16px">
+        <figcaption style="font-size: 15px; color: var(--body)"><span style="color: var(--fg); font-weight: 500">User flow.</span> From the golf hub to tour pages, live detail, leaderboard, and player scorecards.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <nav aria-label="More" style="border-top: 1px solid var(--line)">
+    <div class="yk-pad yk-col8" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
+      <a href="index.html" style="font-size: 15px; font-weight: 500; color: var(--fg); border: 1px solid var(--btn); padding: 12px 20px; border-radius: 10px; text-decoration: none">← Contents</a>
+      <a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 24px; color: var(--fg); text-decoration: none">Let's talk. →</a>
+    </div>
+  </nav>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('yk-root'), btn=document.getElementById('yk-tt');
+  function apply(light){
+    root.classList.toggle('yk-light', light);
+    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  }
+  var light=false; try{ light=localStorage.getItem('yk-theme')==='light'; }catch(e){}
+  apply(light);
+  btn.addEventListener('click',function(){
+    light=!light; apply(light);
+    try{ localStorage.setItem('yk-theme', light?'light':'dark'); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
