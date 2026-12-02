@@ -362,7 +362,7 @@ html.dark,html.dark body{background:#0b0b0b!important}
 
 /* ---- round 18: work stage ---- */
 .wsec{container-type:inline-size;margin:8px 0 64px}
-.wrow2{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(50% - 50vw);padding-right:var(--gx)}
+.wrow2{display:block}
 .wrow2::-webkit-scrollbar{display:none}
 .wb1{flex:0 0 100cqw;scroll-snap-align:start}
 .wb2{flex:0 0 calc(100cqw - 160px);scroll-snap-align:start}
@@ -432,7 +432,6 @@ html.dark,html.dark body{background:#0b0b0b!important}
 <div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>Wavve Golf</h3><p>Live sports streaming · 2026</p></div><div class="wi"><a href="wavve-golf.html" aria-label="Wavve Golf case study"><img src="assets/wavve-golf-flow.webp" alt="Wavve Golf"></a></div></div><div class="ws" data-i="1"><div class="wt"><h3>Wavve ADs</h3><p>TF leadership / Advertising · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="2"><div class="wt"><h3>Wavve TV</h3><p>TV user experience design · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="3"><div class="wt"><h3>Wavve IVI</h3><p>In-vehicle user experience design · 2024</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div>
 <nav class="wnav2" aria-label="Projects"><button type="button" class="wa" data-d="-1" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 10l4-4 4 4"/></svg></button><ul><li class="grp"><button type="button" data-i="0" class="on" aria-current="true">Golf</button></li><li class="grp"><button type="button" data-i="1">ADs</button></li><li class="grp"><button type="button" data-i="2">TV</button></li><li class="grp"><button type="button" data-i="3">IVI</button></li></ul><button type="button" class="wa" data-d="1" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button></nav>
 </section></div>
-<div class="wb2"><div class="ws on"><div class="wt"><h3>CBS Sports</h3><p>Streaming product design · 2022</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div>
 </div></div>
 <script>(function(){var st=document.querySelector('.wstage');if(!st)return;var wr=st.querySelector('.wslides'),nv=st.querySelector('.wnav2'),ss=st.querySelectorAll('.ws'),bs=st.querySelectorAll('.wnav2 li button'),cur=0,mq=window.matchMedia('(max-width:839px)'),lock=0;
 function mark(i){cur=i;ss.forEach(function(s,k){s.classList.toggle('on',k===cur)});bs.forEach(function(b,k){b.classList.toggle('on',k===cur);if(k===cur){b.setAttribute('aria-current','true');if(mq.matches){nv.scrollTo({left:b.offsetLeft-nv.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}else b.removeAttribute('aria-current')})}
