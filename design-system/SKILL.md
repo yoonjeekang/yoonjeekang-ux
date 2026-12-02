@@ -55,7 +55,7 @@ A quiet, editorial system for Yoonjee Kang's personal products: portfolio site, 
 
 ## Don't
 
-- Don't add Alex Woo, AJWOO or Minimal branding, links or credits. This system is Yoonjee Kang's own.
+- Don't add other people's or other systems' branding, links or credits. This system is Yoonjee Kang's own.
 - Don't invent missing assets. If a portrait, logo or icon isn't available, ask.
 - Don't add color accents, card shadows, gradients or rounded corners above 7px.
 - Don't put a visible border around the hero photo or crop it in a way that shows its edge.
