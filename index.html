@@ -361,10 +361,9 @@ html.dark,html.dark body{background:#0b0b0b!important}
 }
 
 /* ---- round 18: work stage ---- */
-.wstage{position:relative;display:grid;grid-template-columns:1fr 160px;gap:40px;align-items:center;width:min(1120px,calc(100vw - 2*var(--gx)));margin:8px 0 64px;left:50%;transform:translateX(-50%)}
-.wlb{position:relative;width:min(1120px,calc(100vw - 2*var(--gx)));left:50%;transform:translateX(-50%)}
+.wstage{position:relative;display:grid;grid-template-columns:1fr 120px;gap:40px;align-items:end;margin:8px 0 64px}
 .wslides{position:relative;min-height:0}
-.ws{display:none;grid-template-columns:200px 1fr;gap:32px;align-items:center;animation:wfade .45s ease}
+.ws{display:none;grid-template-columns:1fr;gap:16px;animation:wfade .45s ease}
 .ws.on{display:grid}
 @keyframes wfade{from{opacity:0}to{opacity:1}}
 .wt h3{font-size:19pt;margin:0 0 8px}
@@ -390,10 +389,8 @@ html.dark,html.dark body{background:#0b0b0b!important}
 .dark .wnav2 li button{color:#5c616a}
 .dark .wnav2 li button.on{color:#F1F3F6}
 @media (max-width:839px){
- .wlb{width:auto;left:auto;transform:none}
- .wstage{grid-template-columns:1fr;width:auto;left:auto;transform:none;gap:16px}
+ .wstage{grid-template-columns:1fr;gap:16px}
  .ws{grid-template-columns:1fr;gap:16px}
- .ws .wi{order:-1}
  .wt h3{font-size:16pt}
  .wnav2{flex-direction:row;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;margin:0 calc(-1*var(--gx));padding:0 var(--gx)}
  .wnav2::-webkit-scrollbar{display:none}
