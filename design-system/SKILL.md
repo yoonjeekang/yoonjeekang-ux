@@ -37,8 +37,20 @@ A quiet, editorial system for Yoonjee Kang's personal products: portfolio site, 
 | Buttons | Inter 500 8.6pt, padding 7px 13px, radius 7px; one primary (filled), the rest outline |
 | Icon buttons (phones) | 38×34, radius 7px, 18px line icon, the label kept for screen readers |
 | Icons | 16px grid line icons, stroke 1–1.1, round caps and joins, `currentColor` |
-| Spacing | Material 3 style 4dp scale: 4, 8, 12, 16, 24, 32, 48, 64, 96 (`--yk-space-*`) |
+| Spacing | Material 3 4dp scale only: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 (`--yk-space-*`). See Spacing below |
 | Mobile | Material 3 window classes: compact under 600px (16px margin), medium 600–839px (24px), expanded 840px and up |
+
+## Spacing (Material 3, required)
+
+Every margin, padding and gap follows Material 3's 4dp grid. Don't use values off the scale.
+
+- **Scale only:** 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 (`--yk-space-0` to `--yk-space-12`). Values like 6, 10, 14, 18 or 30px are not allowed. Round to the nearest step.
+- **Inside a component:** 4 or 8 between small parts (icon to label, list items), 12 or 16 for component padding, 24 between related blocks.
+- **Between regions:** 32 or 40 between side-by-side regions (for example a list beside an image), 48 to 64 between sections, 96 at most.
+- **Page margins (window classes):** compact under 600px uses 16, medium 600–839px uses 24, expanded 840px and up uses 24 or more. Gutters match the margin.
+- **Touch targets:** at least 48×48 on phones, even when the visible element is smaller. Reach it with padding, not a bigger icon.
+- **Exceptions:** 1px hairlines and borders, and 1–2px optical nudges for type and the logo. Note them in a comment.
+- **Before shipping:** search the CSS for px values and check every margin, padding and gap against the scale.
 
 ## Dark mode
 
