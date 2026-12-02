@@ -362,13 +362,22 @@ html.dark,html.dark body{background:#0b0b0b!important}
 
 /* ---- round 18: work stage ---- */
 .wsec{container-type:inline-size;margin:8px 0 64px}
-.wrow2{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(50% - 50vw);padding-right:var(--gx)}
-.wrow2::-webkit-scrollbar{display:none}
-.wb1{flex:0 0 100cqw;scroll-snap-align:start}
-.wb2{flex:0 0 calc(100cqw - 160px);scroll-snap-align:start}
-.wb2 .ws{display:grid}
-.wb1 .wstage{margin:0}
-.wb1 .wnav2{align-self:end;height:calc((100cqw - 160px)*10/16);justify-content:center}
+.wtabs{display:flex;align-items:center;gap:12px;margin:-8px 0 16px;flex-wrap:wrap}
+.wtabs button{background:none;border:0;padding:12px 0;font:inherit;font-size:10pt;color:#9a9a9a;cursor:pointer;transition:color .2s}
+.wtabs button:hover,.wtabs button.on{color:#111}
+.wtabs button.on{font-weight:500}
+.wsep{color:#d0d0d0;font-size:9pt}
+.dark .wtabs button{color:#5c616a}
+.dark .wtabs button:hover,.dark .wtabs button.on{color:#F1F3F6}
+.dark .wsep{color:#2a2e35}
+.wstage[hidden]{display:none}
+.wstage.solo{grid-template-columns:1fr}
+.wsec .wstage{margin:0}
+.wsec .wstage{grid-template-columns:1fr;gap:16px}
+.wsec .wnav2{order:-1;flex-direction:row;align-items:center;justify-content:flex-start;margin:-16px 0 0}
+.wsec .wnav2 ul{flex-direction:row;gap:24px}
+.wsec .wnav2 li button{padding:12px 0;font-size:9pt}
+.wsec .wa{display:none}
 .wstage{position:relative;display:grid;grid-template-columns:1fr 120px;gap:40px;align-items:end;margin:8px 0 64px}
 .wslides{position:relative;min-height:0}
 .ws{display:none;grid-template-columns:1fr;gap:16px;animation:wfade .45s ease}
@@ -397,9 +406,7 @@ html.dark,html.dark body{background:#0b0b0b!important}
 .dark .wnav2 li button{color:#5c616a}
 .dark .wnav2 li button.on{color:#F1F3F6}
 @media (max-width:839px){
- .wb1 .wnav2{height:auto;align-self:auto}
- .wrow2{display:block;margin-right:0;padding-right:0;overflow:visible}
- .wb2{margin-top:48px}
+ .wtabs{gap:8px}
  .wstage{grid-template-columns:1fr;gap:16px}
  .ws{grid-template-columns:1fr;gap:16px}
  .wt h3{font-size:16pt}
@@ -409,11 +416,13 @@ html.dark,html.dark body{background:#0b0b0b!important}
  .wnav2 li button{padding:16px 0}
  .wnav2 li.sub button{padding:16px 0;font-size:9pt}
  .wa{display:none}
- .wnav2{order:-1;margin:-8px calc(-1*var(--gx)) 0}
+ .wsec .wnav2{order:-1;margin:-16px calc(-1*var(--gx)) 0;padding:0 var(--gx)}
+ .wsec .wnav2 li button{padding:16px 0}
  .wslides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--gx));padding:0 var(--gx);scroll-padding-left:var(--gx)}
  .wslides::-webkit-scrollbar{display:none}
  .ws,.ws.on{display:grid;flex:0 0 84%;scroll-snap-align:start;animation:none}
  .wi{border-radius:8px}
+ .wstage.solo .ws{flex-basis:100%}
 }
 </style></head><body><header class="top"><div class="top-in"><a class="logo" href="#top" aria-label="Yoonjee Kang, back to top"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="#work">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
 <main id="doc">
@@ -426,22 +435,21 @@ html.dark,html.dark body{background:#0b0b0b!important}
 <p class="pull">In every role, the work started with the same question:<br>What problem are we trying to solve?</p>
 <p>The pace of AI development makes me nervous. I’m ready to let go of some of the tools and keyboard shortcuts I’ve relied on for years. What I’ll carry forward is the judgment I’ve built along the way, the eye for what works and a sense of which problems are worth solving. And when the answer is unclear, I still like to sit down with the people involved and work through it together.</p>
 </div>
-<div class="lbl wlb" id="work"><br>Work</div>
-<div class="wsec"><div class="wrow2"><div class="wb1">
-<section class="wstage" aria-label="Wavve projects">
-<div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>Wavve Golf</h3><p>Live sports streaming · 2026</p></div><div class="wi"><a href="wavve-golf.html" aria-label="Wavve Golf case study"><img src="assets/wavve-golf-flow.webp" alt="Wavve Golf"></a></div></div><div class="ws" data-i="1"><div class="wt"><h3>Wavve ADs</h3><p>TF leadership / Advertising · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="2"><div class="wt"><h3>Wavve TV</h3><p>TV user experience design · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="3"><div class="wt"><h3>Wavve IVI</h3><p>In-vehicle user experience design · 2024</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div>
-<nav class="wnav2" aria-label="Projects"><button type="button" class="wa" data-d="-1" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 10l4-4 4 4"/></svg></button><ul><li class="grp"><button type="button" data-i="0" class="on" aria-current="true">Golf</button></li><li class="grp"><button type="button" data-i="1">ADs</button></li><li class="grp"><button type="button" data-i="2">TV</button></li><li class="grp"><button type="button" data-i="3">IVI</button></li></ul><button type="button" class="wa" data-d="1" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button></nav>
-</section></div>
-<div class="wb2"><div class="ws on"><div class="wt"><h3>CBS Sports</h3><p>Streaming product design · 2022</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div>
-</div></div>
-<script>(function(){var st=document.querySelector('.wstage');if(!st)return;var wr=st.querySelector('.wslides'),nv=st.querySelector('.wnav2'),ss=st.querySelectorAll('.ws'),bs=st.querySelectorAll('.wnav2 li button'),cur=0,mq=window.matchMedia('(max-width:839px)'),lock=0;
+<div class="lbl" id="work"><br>Work</div>
+<div class="wsec"><div class="wtabs" role="tablist" aria-label="Companies"><button type="button" role="tab" id="wtab0" aria-controls="wpan0" aria-selected="true" class="on">Wavve</button><span class="wsep" aria-hidden="true">|</span><button type="button" role="tab" id="wtab1" aria-controls="wpan1" aria-selected="false">CBS Sports</button><span class="wsep" aria-hidden="true">|</span><button type="button" role="tab" id="wtab2" aria-controls="wpan2" aria-selected="false">NBCUniversal</button></div>
+<section class="wstage" role="tabpanel" id="wpan0" aria-labelledby="wtab0"><div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>Wavve Golf</h3><p>Live sports streaming · 2026</p></div><div class="wi"><a href="wavve-golf.html" aria-label="Wavve Golf case study"><img src="assets/wavve-golf-flow.webp" alt="Wavve Golf"></a></div></div><div class="ws" data-i="1"><div class="wt"><h3>Wavve ADs</h3><p>TF leadership / Advertising · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="2"><div class="wt"><h3>Wavve TV</h3><p>TV user experience design · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="3"><div class="wt"><h3>Wavve IVI</h3><p>In-vehicle user experience design · 2024</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div><nav class="wnav2" aria-label="Wavve projects"><button type="button" class="wa" data-d="-1" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 10l4-4 4 4"/></svg></button><ul><li><button type="button" data-i="0" class="on" aria-current="true">Golf</button></li><li><button type="button" data-i="1">ADs</button></li><li><button type="button" data-i="2">TV</button></li><li><button type="button" data-i="3">IVI</button></li></ul><button type="button" class="wa" data-d="1" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button></nav></section>
+<section class="wstage solo" role="tabpanel" id="wpan1" aria-labelledby="wtab1" hidden><div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>CBS Sports</h3><p>Streaming product design · 2022</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div></section>
+<section class="wstage solo" role="tabpanel" id="wpan2" aria-labelledby="wtab2" hidden><div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>NBCUniversal</h3><p>Streaming product design · 2018</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div></section></div>
+<script>(function(){var tb=document.querySelectorAll('.wtabs button'),pn=document.querySelectorAll('.wsec .wstage');tb.forEach(function(b,k){b.addEventListener('click',function(){tb.forEach(function(x,j){x.classList.toggle('on',j===k);x.setAttribute('aria-selected',j===k?'true':'false')});pn.forEach(function(p,j){p.hidden=j!==k})})});
+var mq=window.matchMedia('(max-width:839px)');
+pn.forEach(function(st){var wr=st.querySelector('.wslides'),nv=st.querySelector('.wnav2'),ss=st.querySelectorAll('.ws'),bs=st.querySelectorAll('.wnav2 li button'),cur=0,lock=0;if(!nv)return;
 function mark(i){cur=i;ss.forEach(function(s,k){s.classList.toggle('on',k===cur)});bs.forEach(function(b,k){b.classList.toggle('on',k===cur);if(k===cur){b.setAttribute('aria-current','true');if(mq.matches){nv.scrollTo({left:b.offsetLeft-nv.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}else b.removeAttribute('aria-current')})}
 function go(i){i=(i+ss.length)%ss.length;mark(i);if(mq.matches){lock=Date.now();wr.scrollTo({left:ss[i].offsetLeft-ss[0].offsetLeft,behavior:'smooth'})}}
 bs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
 st.querySelectorAll('.wa').forEach(function(a){a.addEventListener('click',function(){go(cur+ +a.dataset.d)})});
-st.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){go(cur+1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){go(cur-1)}});
+st.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){go(cur+1)}else if(e.key==='ArrowUp'){go(cur-1)}});
 wr.addEventListener('scroll',function(){if(!mq.matches||Date.now()-lock<700)return;var w=ss[1].offsetLeft-ss[0].offsetLeft;var i=Math.round(wr.scrollLeft/w);if(i!==cur)mark(Math.max(0,Math.min(ss.length-1,i)))},{passive:true});
-})();</script>
+});})();</script>
 <div class="lbl"><br>Experience</div>
 <div class="co"><div class="ch"><h3>Wavve Inc.</h3><span class="d">2022 — Now</span></div><div class="loc">Seoul, South Korea · Full-time</div><div class="role"><h4>Product &amp; Design Lead</h4><ul><li><b>Cross-Functional Team Leadership</b><span class="ld">Manage a multidisciplinary team of product managers, product designers, and visual designers, combining team leadership with hands-on product management and design expertise. Earned the highest leadership performance rating in 2025.</span></li><li><b>Wavve Live Golf Launch | 2026</b><span class="ld">Launched live streaming, VOD, and highlight clips for golf, supporting Wavve’s expansion into live sports.</span></li><li><b>Wavve TV Redesign | 2025</b><span class="ld">Directed a complete redesign of Wavve’s Smart TV experience for lean-back viewing and remote-control navigation.</span></li></ul><h4>Ad Business TF Lead</h4><ul><li><span class="ld">Led a company-wide task force driving Wavve’s transition to an ad-supported business model.</span></li><li><b>AVOD Launch &amp; Ad Platform Integration | 2025</b><span class="ld">Launched an ad-supported subscription tier and enhanced the ad playback experience. Unified Wavve and TVING ad operations through TAS and AI Ad-Marker integration and a new ad management system.</span></li><li><b>Transitioned Live channels to FAST (Free Ad-supported Streaming TV channels) | 2025</b><span class="ld">Redesigned the live streaming experience and transitioned live channels to FAST (Free Ad-supported Streaming TV channels).</span></li><li><b>New Ad Product Development | 2025</b><span class="ld">Developed new ad formats for Wavve, including display ads, in-stream video ads, product ads matched to the content being watched, pause-screen ads, and app launch ads.</span></li></ul><h4>Senior Product Manager</h4><ul><li><b>Content Discovery Redesign | 2024</b><span class="ld">Redesigned Wavve's content discovery experience by restructuring Home and Category navigation, improving content findability, engagement, and personalized recommendations.</span></li><li><b>In-Vehicle Streaming Launches | 2023</b><span class="ld">Managed the launch of Wavve’s in-vehicle streaming service on Hyundai Motor’s in-vehicle infotainment (IVI) platform and Mercedes-Benz’s Android Automotive OS (AAOS) platform.</span></li></ul></div></div>
 <div class="co"><div class="ch"><h3>Paramount International</h3><span class="d">2019 — 2022</span></div><div class="loc">New York, New York, United States · Full-time</div><div class="role"><h4>Senior Product Designer</h4><ul><li><b>User Experience Design</b><span class="ld">Designed sports streaming experiences across mobile, web, and TV platforms.</span></li><li><b>CBS Sports | Watch Experience | 2022</b><span class="ld">Led app experience design across mobile and connected TV, from wireframes and prototypes through user testing.</span></li><li><b>CBS Sports | Super Bowl Live Experience | 2019-2022</b><span class="ld">Designed the Super Bowl live streaming experience for TV platforms.</span></li><li><b>CBS Sports | NFL Highlights &amp; Sports Categories | 2021</b><span class="ld">Led the design of NFL highlights and redesigned sports category pages to improve usability and content discovery.</span></li><li><b>CBS Sports | Design System | 2019-2022</b><span class="ld">Helped develop shared design standards and components to create a consistent experience across CBS Sports products.</span></li></ul></div></div>
