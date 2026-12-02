@@ -362,7 +362,14 @@ html.dark,html.dark body{background:#0b0b0b!important}
 }
 
 /* ---- round 18: selected work ---- */
-.wk{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px;margin:4px 0 28px}
+.wkw{position:relative;margin:4px 0 28px}
+.wk{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.wk::-webkit-scrollbar{display:none}
+.wk>.wc{flex:0 0 calc((100% - 40px)/2.4);scroll-snap-align:start}
+.wnav{position:absolute;right:0;top:-46px;display:flex;gap:6px}
+.wb{width:30px;height:30px;border:1px solid #d6d6d6;border-radius:7px;background:transparent;color:#333;font-size:13px;cursor:pointer;line-height:1;padding:0}
+.wb:disabled{opacity:.3;cursor:default}
+.dark .wb{border-color:#2a2e35;color:#F1F3F6}
 .wc{display:block;color:inherit;text-decoration:none}
 .wc .cv{position:relative;aspect-ratio:16/10;background:#ececec;overflow:hidden;display:flex;align-items:flex-end;padding:18px;margin-bottom:14px;transition:background .3s}
 .wc .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -381,7 +388,7 @@ a.wc:hover h3:after{opacity:1}
 .dark .wc .wm,.dark .ew{color:#737985}
 .dark .wc p{color:#C9CCD2}
 .dark .ew{border-color:#1F232A}
-@media (max-width:599px){.wk{grid-template-columns:1fr;gap:32px}.ew span{display:block;margin-bottom:4px}}
+@media (max-width:599px){.wk>.wc{flex-basis:82%}.wnav{display:none}.wk{margin-right:calc(-1 * var(--gx));padding-right:var(--gx);scroll-padding-left:0}.ew span{display:block;margin-bottom:4px}}
 </style></head><body><header class="top"><div class="top-in"><a class="logo" href="#top" aria-label="Yoonjee Kang, back to top"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="#work">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
 <main id="doc">
 <div class="herobg" id="top"><section class="hero"><img class="hbg hbg-light" src="assets/hero.jpg?v=13" alt="Portrait of Yoonjee Kang"><img class="hbg hbg-dark" src="assets/hero-dark.jpg?v=19" alt="Portrait of Yoonjee Kang">
@@ -393,15 +400,16 @@ a.wc:hover h3:after{opacity:1}
 <p class="pull">In every role, the work started with the same question:<br>What problem are we trying to solve?</p>
 <p>The pace of AI development makes me nervous. I’m ready to let go of some of the tools and keyboard shortcuts I’ve relied on for years. What I’ll carry forward is the judgment I’ve built along the way, the eye for what works and a sense of which problems are worth solving. And when the answer is unclear, I still like to sit down with the people involved and work through it together.</p>
 </div>
-<div class="lbl" id="work"><br>Selected Work</div>
-<div class="wk">
+<div class="lbl" id="work"><br>Work</div>
+<div class="wkw"><div class="wnav"><button type="button" class="wb" data-d="-1" aria-label="Previous">&#8592;</button><button type="button" class="wb" data-d="1" aria-label="Next">&#8594;</button></div><div class="wk" tabindex="0" aria-label="Work">
 <a href="wavve-golf.html" class="wc"><div class="cv im"><img src="assets/wavve-golf-flow.webp" alt="" loading="lazy"></div><div class="wm">Wavve · 2026 · Product &amp; Design Lead</div><h3>Wavve Golf</h3><p>A golf hub inside an OTT app, built for viewers who leave the game on.</p></a>
 <div class="wc"><div class="cv"><span class="ct">Wavve</span></div><div class="wm">Wavve · 2025 · Product &amp; Design Lead</div><h3>AVOD &amp; FAST Channels</h3><p>Launching ad-supported streaming and free live channels.</p><span class="soon">Case study soon</span></div>
 <div class="wc"><div class="cv"><span class="ct">Wavve</span></div><div class="wm">Wavve · 2025 · Ad Business TF Lead</div><h3>Ad Experiences</h3><p>Shaping how ads look and run across a streaming service.</p><span class="soon">Case study soon</span></div>
 <div class="wc"><div class="cv"><span class="ct">CBS Sports</span></div><div class="wm">CBS Sports · 2019–2022 · Senior Product Designer</div><h3>Live Sports Streaming</h3><p>Live games across mobile and connected TV, for 100M+ monthly users.</p><span class="soon">Case study soon</span></div>
 <div class="wc"><div class="cv"><span class="ct">CBS Sports</span></div><div class="wm">CBS Sports · Senior Product Designer</div><h3>Super Bowl</h3><p>Designing for the biggest night in American sports.</p><span class="soon">Case study soon</span></div>
 <div class="wc"><div class="cv"><span class="ct">CBS Sports</span></div><div class="wm">CBS Sports · Senior Product Designer</div><h3>CBS Sports Design System</h3><p>One system for mobile, web and connected TV.</p><span class="soon">Case study soon</span></div>
-</div>
+</div></div>
+<script>(function(){var k=document.querySelector('.wk');if(!k)return;var bs=document.querySelectorAll('.wb');function u(){bs[0].disabled=k.scrollLeft<4;bs[1].disabled=k.scrollLeft+k.clientWidth>=k.scrollWidth-4}bs.forEach(function(b){b.addEventListener('click',function(){var c=k.querySelector('.wc');k.scrollBy({left:(c.offsetWidth+20)*+b.dataset.d,behavior:'smooth'})})});k.addEventListener('scroll',u,{passive:true});u()})();</script>
 <p class="ew"><span>Earlier work</span> Interactive campaigns for global brands at Dentsu/Isobar (New York), EURO RSCG and Cheil Worldwide (Seoul).</p>
 <div class="lbl"><br>Experience</div>
 <div class="co"><div class="ch"><h3>Wavve Inc.</h3><span class="d">2022 — Now</span></div><div class="loc">Seoul, South Korea · Full-time</div><div class="role"><h4>Product &amp; Design Lead</h4><ul><li><b>Cross-Functional Team Leadership</b><span class="ld">Manage a multidisciplinary team of product managers, product designers, and visual designers, combining team leadership with hands-on product management and design expertise. Earned the highest leadership performance rating in 2025.</span></li><li><b>Wavve Live Golf Launch | 2026</b><span class="ld">Launched live streaming, VOD, and highlight clips for golf, supporting Wavve’s expansion into live sports.</span></li><li><b>Wavve TV Redesign | 2025</b><span class="ld">Directed a complete redesign of Wavve’s Smart TV experience for lean-back viewing and remote-control navigation.</span></li></ul><h4>Ad Business TF Lead</h4><ul><li><span class="ld">Led a company-wide task force driving Wavve’s transition to an ad-supported business model.</span></li><li><b>AVOD Launch &amp; Ad Platform Integration | 2025</b><span class="ld">Launched an ad-supported subscription tier and enhanced the ad playback experience. Unified Wavve and TVING ad operations through TAS and AI Ad-Marker integration and a new ad management system.</span></li><li><b>Transitioned Live channels to FAST (Free Ad-supported Streaming TV channels) | 2025</b><span class="ld">Redesigned the live streaming experience and transitioned live channels to FAST (Free Ad-supported Streaming TV channels).</span></li><li><b>New Ad Product Development | 2025</b><span class="ld">Developed new ad formats for Wavve, including display ads, in-stream video ads, product ads matched to the content being watched, pause-screen ads, and app launch ads.</span></li></ul><h4>Senior Product Manager</h4><ul><li><b>Content Discovery Redesign | 2024</b><span class="ld">Redesigned Wavve's content discovery experience by restructuring Home and Category navigation, improving content findability, engagement, and personalized recommendations.</span></li><li><b>In-Vehicle Streaming Launches | 2023</b><span class="ld">Managed the launch of Wavve’s in-vehicle streaming service on Hyundai Motor’s in-vehicle infotainment (IVI) platform and Mercedes-Benz’s Android Automotive OS (AAOS) platform.</span></li></ul></div></div>
