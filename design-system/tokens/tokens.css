@@ -1,0 +1,70 @@
+/* YK Design System — tokens
+   Light is the default. Dark mode is the .dark class on <html>. */
+:root{
+  /* Color: light */
+  --yk-bg:            #ffffff;  /* page */
+  --yk-surface-hero:  #dddddd;  /* hero band, top bar over the hero; must equal the photo background */
+  --yk-ink:           #141414;  /* display text on the hero */
+  --yk-text:          #1c1d20;  /* body headings, strong text */
+  --yk-text-2:        #4a4a4a;  /* secondary text, tagline, nav link */
+  --yk-text-3:        #555555;  /* list body */
+  --yk-text-4:        #777777;  /* meta: location, small labels */
+  --yk-label:         #888888;  /* section labels (uppercase) */
+  --yk-line:          #e4e4e4;  /* dividers */
+  --yk-border:        #c4c7cd;  /* secondary button border */
+  --yk-btn-pri-bg:    #14161a;
+  --yk-btn-pri-fg:    #f7f7f5;
+  --yk-rule:          rgba(20,20,20,.45); /* short 36px rule under the name */
+
+  /* Type */
+  --yk-font-display: "Source Serif 4", Georgia, serif;  /* always italic 400 for display */
+  --yk-font-body:    Inter, system-ui, sans-serif;
+  --yk-fs-display:   30pt;   /* name, "Say hello." */
+  --yk-fs-h3:        15pt;   /* company names */
+  --yk-fs-tag:       11.5pt; /* italic tagline */
+  --yk-fs-pull:      12.5pt; /* pull quote */
+  --yk-fs-body:      9pt;    /* long-form body */
+  --yk-fs-small:     8.3pt;  /* hero summary, contact list */
+  --yk-fs-button:    8.6pt;
+  --yk-fs-label:     6.8pt;  /* uppercase label, tracking .22em */
+  --yk-fs-dropcap:   47pt;
+  --yk-lh-body:      1.65;
+  --yk-lh-tight:     1.1;
+  --yk-tracking-label: .22em;
+
+  /* Layout */
+  --yk-content-max:  8.5in;  /* 816px column, centered */
+  --yk-margin-x:     0.85in; /* desktop side margin inside the column */
+  --yk-gutter-mobile: 22px;
+  --yk-breakpoint:   820px;
+  --yk-hero-h:       3.6in;
+  --yk-topbar-pt:    18px;
+  --yk-logo-h:       44px;
+
+  /* Space (4px base) */
+  --yk-s1: 4px; --yk-s2: 8px; --yk-s3: 12px; --yk-s4: 16px;
+  --yk-s5: 24px; --yk-s6: 32px; --yk-s7: 48px; --yk-s8: 64px; --yk-s9: 96px;
+
+  /* Shape */
+  --yk-radius: 7px;          /* buttons, icon buttons */
+  --yk-rule-w: 36px;
+
+  /* Motion */
+  --yk-dur: .25s; --yk-ease: ease;
+}
+
+.dark{
+  --yk-bg:            #0b0b0b;
+  --yk-surface-hero:  #2c2d2f;  /* cool gray; equals the dark photo background (RGB 44,45,47) */
+  --yk-ink:           #f1f3f6;
+  --yk-text:          #f1f3f6;
+  --yk-text-2:        #c9ccd2;
+  --yk-text-3:        #a3a8b2;
+  --yk-text-4:        #737985;
+  --yk-label:         #737985;
+  --yk-line:          #3a3f48;
+  --yk-border:        #7a7d84;  /* on the hero surface; use --yk-line on the page */
+  --yk-btn-pri-bg:    #f1f3f6;
+  --yk-btn-pri-fg:    #000000;
+  --yk-rule:          rgba(241,243,246,.4);
+}
