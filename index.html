@@ -249,9 +249,28 @@ html.dark body{color:#F1F3F6}
 .logo{display:flex;align-items:center;line-height:0}
 .logo img{height:44px;width:auto;display:block;margin:-4px 0}
 .dark .top.scrolled .logo img{filter:invert(1)}
+
+/* ---- round 7: dark mode photo (background inverted to dark) ---- */
+.hbg-dark{display:none}
+.dark .hbg-light{display:none}.dark .hbg-dark{display:block}
+@media screen{
+ .dark .herobg{background-image:url("assets/hero-dark-edge-l.png"),url("assets/hero-dark-edge-r.png")}
+ .dark .top:not(.scrolled){background:url("assets/hero-dark-top.png") center top/8.5in 100% no-repeat,linear-gradient(90deg,#111111 50%,#1c1c1c 50%)!important}
+ .dark .top:not(.scrolled) .logo img{filter:invert(1)}
+ .dark .top:not(.scrolled) .tt{color:#F1F3F6!important}
+ .dark .top:not(.scrolled) nav a{color:#A3A8B2!important}
+ .dark .hname h1,.dark .hname .tag,.dark .hid h1,.dark .hid .tag{color:#F1F3F6!important}
+ .dark .hname .hsum{color:#A3A8B2}
+ .dark .hname .rule,.dark .hid .rule{background:#F1F3F6!important;opacity:.35!important}
+ .dark .hero .bt{color:#F1F3F6;border-color:#3A3F48}
+ .dark .hero .bt.pri{color:#0E1014;background:#F1F3F6;border-color:#F1F3F6}
+}
+@media screen and (max-width:820px){
+ .dark .top:not(.scrolled){background:url("assets/hero-dark-top.png") right top/170vw 100% no-repeat,#1c1c1c!important}
+}
 </style></head><body><header class="top"><div class="top-in"><a class="logo" href="#top" aria-label="Yoonjee Kang, back to top"><img src="assets/logo-yk.png" alt="yk." width="39" height="44"></a><nav aria-label="Main"><a href="#contact">Contact</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
 <main id="doc">
-<div class="herobg" id="top"><section class="hero"><img class="hbg" src="assets/hero.jpg" alt="Portrait of Yoonjee Kang" alt="Portrait of Yoonjee Kang">
+<div class="herobg" id="top"><section class="hero"><img class="hbg hbg-light" src="assets/hero.jpg" alt="Portrait of Yoonjee Kang" alt="Portrait of Yoonjee Kang"><img class="hbg hbg-dark" src="assets/hero-dark.jpg" alt="" aria-hidden="true" loading="lazy">
 <div class="hname"><div class="hid"><h1>Yoonjee Kang</h1><div class="rule"></div><div class="tag">Product leader</div></div><p class="hsum">Product leader with 15+ years of experience in New York and Seoul, with a focus on streaming monetization, advertising products, and TV platform user experience.</p><div class="btns"><a class="bt pri" href="mailto:yoonjeekang@gmail.com">Email</a><a class="bt" href="https://www.linkedin.com/in/yoonjee-kang-7599b330">LinkedIn</a><a class="bt" href="assets/Yoonjee-Kang-Resume.pdf" download="Yoonjee-Kang-Resume.pdf">Resume</a></div></div>
 </section></div>
 <div class="pg"><div class="lbl">Prologue</div>
