@@ -373,11 +373,7 @@ html.dark,html.dark body{background:#0b0b0b!important}
 .wstage[hidden]{display:none}
 .wstage.solo{grid-template-columns:1fr}
 .wsec .wstage{margin:0}
-.wsec .wstage{grid-template-columns:1fr;gap:16px}
-.wsec .wnav2{order:-1;flex-direction:row;align-items:center;justify-content:flex-start;margin:-16px 0 0}
-.wsec .wnav2 ul{flex-direction:row;gap:24px}
-.wsec .wnav2 li button{padding:12px 0;font-size:9pt}
-.wsec .wa{display:none}
+.wsec .wnav2{align-self:end;height:calc((100cqw - 160px)*10/16);justify-content:center}
 .wstage{position:relative;display:grid;grid-template-columns:1fr 120px;gap:40px;align-items:end;margin:8px 0 64px}
 .wslides{position:relative;min-height:0}
 .ws{display:none;grid-template-columns:1fr;gap:16px;animation:wfade .45s ease}
@@ -416,7 +412,7 @@ html.dark,html.dark body{background:#0b0b0b!important}
  .wnav2 li button{padding:16px 0}
  .wnav2 li.sub button{padding:16px 0;font-size:9pt}
  .wa{display:none}
- .wsec .wnav2{order:-1;margin:-16px calc(-1*var(--gx)) 0;padding:0 var(--gx)}
+ .wsec .wnav2{order:1;height:auto;align-self:auto;justify-content:flex-start;margin:0 calc(-1*var(--gx));padding:0 var(--gx)}
  .wsec .wnav2 li button{padding:16px 0}
  .wslides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--gx));padding:0 var(--gx);scroll-padding-left:var(--gx)}
  .wslides::-webkit-scrollbar{display:none}
