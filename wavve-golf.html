@@ -1,119 +1,495 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wavve Golf — Yoonjee Kang</title>
-<meta name="description" content="Case study: launching a live golf hub inside Wavve, with real-time tournament data and highlight clips.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=Inter:wght@400;500&amp;display=swap">
-<style>
-.yk-ico-moon{display:none}.yk-light .yk-ico-sun{display:none}.yk-light .yk-ico-moon{display:inline}
-.yk-theme{--bg:#0E1014;--head:rgba(14,16,20,0.85);--fg:#F1F3F6;--fg-hi:#FFFFFF;--body:#A3A8B2;--meta:#737985;--dim:#5A606B;--line:#1F232A;--border:#272B33;--btn:#3A3F48;--card:#171A20;--muted:#8A909B;transition:background-color 250ms ease,color 250ms ease}
-.yk-theme.yk-light{--bg:#F7F7F5;--head:rgba(247,247,245,0.85);--fg:#14161A;--fg-hi:#000000;--body:#4A4F58;--meta:#686D77;--dim:#8A9099;--line:#E4E5E8;--border:#DADCE0;--btn:#C4C7CD;--card:#FFFFFF;--muted:#686D77}
-.yk-light .yk-about-art img{filter:invert(1)}
-.yk-theme{zoom:0.8;min-height:125vh!important}
-@media (max-width: 640px){.yk-theme{zoom:0.9;min-height:112vh!important}}
-.yk-tt:hover{opacity:0.7}
-body{margin:0;background:#0E1014}
-a{color:var(--fg)}a:hover{color:var(--fg-hi)}
-a:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-.yk-col8>*{max-width:calc((100% - 264px) / 12 * 8 + 168px)}
-@media (max-width: 860px){
-  .yk-grid2,.yk-meta{grid-template-columns:minmax(0,1fr)!important}
-  .yk-phase{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+<meta name="description" content="Case study: a golf hub inside Wavve, built for viewers who leave the game on.">
+<meta property="og:title" content="Wavve Golf — Yoonjee Kang">
+<meta property="og:description" content="Case study: a golf hub inside Wavve, built for viewers who leave the game on.">
+<meta property="og:image" content="https://yoonjeekang.com/assets/wavve-golf-flow.webp">
+<meta property="og:url" content="https://yoonjeekang.com/wavve-golf.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="st">
+@page{size:Letter;margin:0.55in 0.6in}
+*{box-sizing:border-box}
+body{font-family:Inter,sans-serif;color:#1c1d20;font-size:8.6pt;line-height:1.5;margin:0}
+.serif{font-family:"Source Serif 4",serif}
+header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid #e4e4e4}
+h1{font-family:"Source Serif 4",serif;font-style:italic;font-weight:400;font-size:27pt;letter-spacing:-0.01em;margin:0;line-height:1.1}
+.rule{width:36px;height:1px;background:#bbb;margin:12px 0}
+.tag{font-family:"Source Serif 4",serif;font-style:italic;font-size:11pt;color:#444;max-width:4.2in;line-height:1.4}
+.contact{text-align:right;font-size:8.3pt;line-height:1.7}
+.contact a{color:inherit;text-decoration:none}
+.lbl{font-size:6.8pt;letter-spacing:.22em;color:#888;text-transform:uppercase;padding:12px 0;border-bottom:1px solid #e4e4e4;margin:0 0 14px}
+.sum{max-width:5.4in;color:#333;margin-bottom:18px}
+.sum p{margin:0 0 6px}
+.co{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #e4e4e4}
+.ch{display:flex;justify-content:space-between;align-items:baseline}
+h3{font-family:"Source Serif 4",serif;font-style:italic;font-weight:400;font-size:15pt;margin:0}
+.d{font-family:"Source Serif 4",serif;font-size:9pt}
+.loc{font-size:7.6pt;color:#777;margin-top:1px}
+.role{max-width:5.4in}
+h4{font-size:9.6pt;font-weight:600;margin:12px 0 6px}
+.rd{font-weight:400;color:#888;font-size:8pt;margin-left:6px}
+.it{margin:0 0 7px;break-inside:avoid}
+.ih{font-size:8.4pt;font-weight:500}
+.it p{margin:1px 0 0;color:#555}
+.edu{padding:9px 0;border-bottom:1px solid #e4e4e4}
+.edu b{font-weight:600;display:block}
+h3,h4,.ch,.loc{break-after:avoid}
+
+ul{margin:4px 0 0;padding-left:13px;max-width:5.6in}
+li{margin:0 0 4px;color:#555;break-inside:avoid}
+li b{color:#1c1d20;font-weight:500}
+.role{max-width:5.4in}
+.edu span{color:#555}
+
+@media screen{
+ html{background:#e9e8e5}
+ body{background:#fff;width:8.5in;margin:56px auto 40px;padding:0.55in 0.6in;box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 30px rgba(0,0,0,.08)}
+ #doc{outline:none}
+ #doc [contenteditable]:focus{outline:none}
+
 }
-@media (max-width: 640px){
-  .yk-pad{padding-left:16px!important;padding-right:16px!important}
+.bar{position:fixed;top:0;left:0;right:0;height:44px;background:#1c1d20;color:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;font:500 12px Inter,sans-serif;z-index:5}
+.bar span{opacity:.7;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{font:500 12px Inter,sans-serif;border:1px solid #555;background:#2a2b2f;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+.bar button.p{background:#fff;color:#1c1d20;border-color:#fff}
+.bar button:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
+#saved{opacity:.6;font-weight:400}
+@media print{.bar{display:none}}
+.lead{margin:0 0 7px;color:#555}
+ul{margin:2px 0 0;padding-left:13px}
+li{margin:0 0 4px;color:#555;break-inside:avoid}
+li b{color:#1c1d20;font-weight:500}
+.sum{max-width:5.4in}
+
+@page{size:Letter;margin:0}
+body{margin:0}
+.hero{position:relative;width:8.5in;height:3.6in;overflow:hidden;color:#141414}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hname{position:absolute;left:0.6in;top:0.62in;width:2.85in}
+.hname h1{font-size:30pt}
+.hname .rule{background:#141414;opacity:.45}
+.hname .tag{color:#4a4a4a;font-size:11.5pt}
+.hcontact{position:absolute;right:3.25in;bottom:0.5in;text-align:right;font-size:8.3pt;line-height:1.75;color:#4a4a4a;padding-right:14px;border-right:1px solid rgba(20,20,20,.25)}
+.pg{padding:0.42in 0.6in 0.55in;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pg>.lbl:first-child{padding-top:0}
+@media screen{
+ body{padding:0!important;width:8.5in}
+ .pg{padding:0.42in 0.6in 0.6in}
 }
-</style>
-</head>
-<body>
-<div id="yk-root" class="yk-theme" style="background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.7; min-height: 100vh">
+.hcontact .cr{display:flex;justify-content:flex-end;align-items:center;gap:7px}.hcontact svg{width:12px;height:12px;flex:none;color:#4a4a4a}
 
-  <header style="border-bottom: 1px solid var(--line)">
-    <div class="yk-pad" style="max-width: 1120px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
-      <a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 22px; color: var(--fg); text-decoration: none">YK</a>
-      <div style="display: flex; align-items: center; gap: 24px">
-        <a href="index.html" style="font-size: 15px; color: var(--body); text-decoration: none">← Contents</a>
-        <button type="button" id="yk-tt" class="yk-tt" aria-label="Switch to light mode" style="background: none; border: 0; color: var(--fg); width: 44px; height: 44px; border-radius: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; flex: none"><svg class="yk-ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="yk-ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button>
-      </div>
-    </div>
-  </header>
+/* 12-column grid: 8.5in page, 0.6in margins, 0.2in gutters, 0.425in columns */
+.hname{width:2.925in!important}
+.hcontact{right:3.1in!important}
+.sum,.role{max-width:5.625in!important}
+ul{max-width:none!important}
+.hcontact a.cr{color:inherit;text-decoration:none}
 
-  <main>
-    <!-- Title -->
-    <section class="yk-pad yk-col8" aria-labelledby="cs-title" style="max-width: 1120px; margin: 0 auto; padding: 128px 32px 64px; display: flex; flex-direction: column; gap: 24px">
-      <span style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Chapter IV · Case study</span>
-      <h1 id="cs-title" style="margin: 0; font-family: 'Helvetica Now Display', 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(48px, 7vw, 76px); line-height: 1.05">Wavve Golf</h1>
-      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 1.4; color: var(--fg)">A golf hub inside an OTT app, built for viewers who leave the game on.</p>
-      <p style="margin: 0; color: var(--body)">Golf was a new vertical for Wavve. I led the launch of a golf hub for the KLPGA and KPGA tours: live channels, real-time tournament data, and highlight clips. Three months from kickoff to the season opener.</p>
-    </section>
+/* header summary as small body text */
+.hname .hsum{max-width:2.3in;font-family:Inter,sans-serif;font-style:normal;font-size:8.3pt;line-height:1.55;color:#4a4a4a;margin:14px 0 0}
+/* prologue: book layout */
+.prologue{color:#333}
+.prologue p{font-size:9pt;line-height:1.65;margin:0 0 10px;text-align:left}
+.prologue .dropcap::first-letter{float:left;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;font-size:47pt;line-height:.78;padding:5px 9px 0 0;color:#1c1d20}
+.prologue .pull{font-family:"Source Serif 4",Georgia,serif;font-size:12.5pt;line-height:1.4;color:#1c1d20;text-align:left;margin:14px 0 14px}
 
-    <!-- Meta -->
-    <section class="yk-pad yk-col8" aria-label="Project details" style="max-width: 1120px; margin: 0 auto; padding: 0 32px 64px">
-      <dl class="yk-meta" style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--line); padding-top: 24px">
-        <div><dt style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Role</dt><dd style="margin: 4px 0 0; color: var(--fg)">Product &amp; Design Lead</dd></div>
-        <div><dt style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Timeline</dt><dd style="margin: 4px 0 0; color: var(--fg)">Jan – Jun 2026</dd></div>
-        <div><dt style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--meta)">Platforms</dt><dd style="margin: 4px 0 0; color: var(--fg)">Mobile app, PC, TV</dd></div>
-      </dl>
-    </section>
+/* prologue: one column, full width of the 12-col grid */
+.sum.prologue{max-width:none!important}
 
-    <!-- The challenge -->
-    <section class="yk-pad yk-col8" aria-labelledby="challenge-title" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; gap: 24px">
-      <h2 id="challenge-title" style="margin: 0; font-family: 'Helvetica Now Display', 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; font-weight: 500; letter-spacing: -0.01em; font-size: 36px; line-height: 1.15">The challenge</h2>
-      <ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; color: var(--body)">
-        <li><span style="color: var(--fg)">New vertical, fixed deadline.</span> Live before the domestic season opener, Apr 2.</li>
-        <li><span style="color: var(--fg)">Lean-back viewers.</span> They leave the game on and look up for the decisive moments. They need rank and score, not stats.</li>
-        <li><span style="color: var(--fg)">Three platforms at once.</span> Mobile, PC, and TV, with tournament data from a third party.</li>
-        <li><span style="color: var(--fg)">No fixed end time.</span> Playoffs run past the scheduled slot.</li>
-      </ul>
-    </section>
+/* wider margins: 0.85in sides, 12-col grid = 0.383in cols + 0.2in gutters */
+.pg{padding:0.55in 0.85in 0.65in!important}
+.co{margin-bottom:12px}h4{margin-top:10px}
+.hname{left:0.85in!important;top:0.75in!important;width:2.717in!important}
+.hname .hsum{max-width:2.133in!important}
+.hcontact{right:3.183in!important;bottom:0.6in!important}
+.sum,.role{max-width:5.05in!important}
+.sum.prologue{max-width:none!important}
 
-    <!-- My contribution -->
-    <section class="yk-pad yk-col8" aria-labelledby="contrib-title" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; gap: 24px">
-      <h2 id="contrib-title" style="margin: 0; font-family: 'Helvetica Now Display', 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; font-weight: 500; letter-spacing: -0.01em; font-size: 36px; line-height: 1.15">My contribution</h2>
-      <ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; color: var(--body)">
-        <li><span style="color: var(--fg)">Roadmap.</span> Goals and a four-phase release plan timed to the tour calendar.</li>
-        <li><span style="color: var(--fg)">Launch without a release.</span> Phase 1 ran on the existing hub to prove live stability first.</li>
-        <li><span style="color: var(--fg)">Data scope.</span> Schedule, leaderboard, pairings via a third-party API. Round detail and cumulative ranking cut.</li>
-        <li><span style="color: var(--fg)">Clips.</span> A new content type: four clip types, a ranking band, YouTube distribution.</li>
-        <li><span style="color: var(--fg)">Playoff fix.</span> Rebroadcast rights secured through the content team, manual operator assigned. No repeat.</li>
-        <li><span style="color: var(--fg)">Delivery.</span> Live before the opener. Full scope by Jun 11.</li>
-      </ul>
-    </section>
 
-    <!-- Flow -->
-    <section class="yk-pad" aria-label="User flow" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 128px">
-      <figure style="margin: 0; display: flex; flex-direction: column; gap: 16px">
-        <img src="assets/wavve-golf-flow.webp" alt="User flow: golf hub, tour pages, live detail, leaderboard, and player scorecards" style="display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 16px">
-        <figcaption style="font-size: 15px; color: var(--body)"><span style="color: var(--fg); font-weight: 500">User flow.</span> From the golf hub to tour pages, live detail, leaderboard, and player scorecards.</figcaption>
-      </figure>
-    </section>
-  </main>
+/* contact block top-aligned with the header summary */
+.hcontact{top:2.05in!important;bottom:auto!important}
 
-  <nav aria-label="More" style="border-top: 1px solid var(--line)">
-    <div class="yk-pad yk-col8" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
-      <a href="index.html" style="font-size: 15px; font-weight: 500; color: var(--fg); border: 1px solid var(--btn); padding: 12px 20px; border-radius: 10px; text-decoration: none">← Contents</a>
-      <a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 24px; color: var(--fg); text-decoration: none">Let's talk. →</a>
-    </div>
-  </nav>
-</div>
-<script>
-(function(){
-  var root=document.getElementById('yk-root'), btn=document.getElementById('yk-tt');
-  function apply(light){
-    root.classList.toggle('yk-light', light);
-    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-  }
-  var light=false; try{ light=localStorage.getItem('yk-theme')==='light'; }catch(e){}
-  apply(light);
-  btn.addEventListener('click',function(){
-    light=!light; apply(light);
-    try{ localStorage.setItem('yk-theme', light?'light':'dark'); }catch(e){}
-  });
-})();
-</script>
-</body>
-</html>
+/* closing contact block, bottom right of the last page */
+.hello{width:3.881in;margin:2.4in 0 0 auto;break-inside:avoid}
+.hello .lbl{border:0;padding:0;margin:0 0 10px;text-align:right}
+.hello h2{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;font-size:30pt;line-height:1.1;letter-spacing:-0.01em;text-align:right;margin:0 0 16px;color:#1c1d20}
+.hello .hr{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid #e4e4e4}
+.hello .hr:last-child{border-bottom:1px solid #e4e4e4}
+.hello .hr span{font-size:8.3pt;color:#777}
+.hello .hr a{font-size:10pt;color:#1c1d20;text-decoration:none;letter-spacing:.01em}
+/* bottom contact: same block as the header */
+.hcontact.hc2{position:static!important;top:auto!important;bottom:auto!important;right:auto!important;display:inline-block;float:right}
+.hello::after{content:"";display:block;clear:both}
+
+/* ---- website layer ---- */
+@media screen{
+ html{background:#fff}
+ body{width:auto!important;max-width:8.5in;margin:0 auto!important;padding:0!important;box-shadow:none!important;background:#fff}
+ .hero{width:100%}
+ .hello{margin-top:96px!important;margin-bottom:24px}
+ .pg{padding-bottom:0.9in!important}
+}
+@media screen and (max-width:839px){
+ body{font-size:10pt}
+ .hero{height:auto;overflow:visible;display:flex;flex-direction:column}
+ .hbg{position:relative;height:62vw;object-fit:cover;object-position:78% 30%}
+ .hname{position:static!important;width:auto!important;padding:28px var(--gx) 0}
+ .hname h1{font-size:34pt}
+ .hname .hsum{max-width:none!important;font-size:10pt}
+ .hero>.hcontact{position:static!important;text-align:left;border-right:0;padding:18px var(--gx) 0;font-size:10pt}
+ .hero>.hcontact .cr{justify-content:flex-start}.hero>.hcontact svg{order:-1}
+ .pg{padding:36px var(--gx) 56px!important}
+ .sum,.role{max-width:none!important}
+ .prologue p{font-size:10.5pt}
+ .ch{flex-wrap:wrap;gap:4px 12px}
+ h3{font-size:17pt}
+ .hello{width:auto!important;margin-top:64px!important}
+ .hello h2{text-align:left}
+ .hcontact.hc2{float:none;text-align:left;border-right:0;padding-right:0;font-size:10pt}
+ .hcontact.hc2 .cr{justify-content:flex-start}.hcontact.hc2 svg{order:-1}
+}
+
+/* ---- round 2: full-bleed hero, buttons, experience copy ---- */
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btns.end{justify-content:flex-end}
+.bt{font:500 8.6pt Inter,sans-serif;color:#14161A;border:1px solid #C4C7CD;padding:7px 13px;border-radius:7px;text-decoration:none;background:transparent}
+.bt.pri{color:#F7F7F5;background:#14161A;border-color:#14161A}
+.bt:hover{opacity:.75}
+.hname{top:0.62in!important}
+.role ul li{margin-bottom:7px}
+.role li b{display:block;font-weight:500}
+.role li .ld{display:block}
+@media screen{
+ body{max-width:none!important}
+ .herobg{background-image:url("assets/hero-edge-l.png"),url("assets/hero-edge-r.png");background-position:left top,right top;background-size:50.5% 100%,50.5% 100%;background-repeat:no-repeat,no-repeat}
+ .hero{max-width:8.5in;margin:0 auto}
+ .pg{max-width:8.5in;margin:0 auto}
+}
+@media screen and (max-width:839px){
+ .herobg{background:none}
+ .hname{padding-top:28px!important}
+ .btns{margin-top:20px}.bt{font-size:10.5pt;padding:10px 16px}
+ .btns.end{justify-content:flex-start}
+}
+
+/* ---- round 3: top menu + color mode ---- */
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top-in{max-width:8.5in;margin:0 auto;padding:12px 0.85in;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:20px;color:#1c1d20;text-decoration:none}
+.top nav{display:flex;align-items:center;gap:20px;font:400 14px Inter,sans-serif}
+.top nav a{color:#4a4a4a;text-decoration:none}.top nav a:hover,.logo:hover,.tt:hover{opacity:.7}
+.tt{background:none;border:0;color:#1c1d20;width:40px;height:40px;margin-right:-11px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ico-moon{display:none}
+.dark .ico-sun{display:none}.dark .ico-moon{display:inline}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media print{.top{display:none}}
+@media screen and (max-width:839px){.top-in{padding:10px var(--gx)}}
+/* dark mode (hero photo stays light) */
+html.dark,html.dark body{background:#0E1014}
+html.dark body{color:#F1F3F6}
+.dark .top{background:rgba(14,16,20,.86)}
+.dark .logo,.dark .tt{color:#F1F3F6}.dark .top nav a{color:#A3A8B2}
+.dark .pg{color:#F1F3F6}
+.dark .pg .lbl{color:#737985;border-color:#1F232A}
+.dark .prologue,.dark .prologue p{color:#A3A8B2}
+.dark .prologue .dropcap::first-letter,.dark .prologue .pull{color:#F1F3F6}
+.dark .co,.dark .edu{border-color:#1F232A}
+.dark h3,.dark h4,.dark .d,.dark .edu b{color:#F1F3F6}
+.dark .loc,.dark .rd{color:#737985}
+.dark li,.dark .edu span{color:#A3A8B2}
+.dark li b{color:#F1F3F6}
+.dark .hello h2{color:#F1F3F6}
+.dark .pg .bt{color:#F1F3F6;border-color:#3A3F48}
+.dark .pg .bt.pri{color:#0E1014;background:#F1F3F6;border-color:#F1F3F6}
+.top{display:block!important;padding:0!important;border:0!important}.top-in{width:100%}
+@media screen and (max-width:839px){
+ .dark .hname h1,.dark .hname .tag{color:#F1F3F6}
+ .dark .hname .hsum{color:#A3A8B2}
+ .dark .hname .rule{background:#F1F3F6;opacity:.35}
+ .dark .hero .bt{color:#F1F3F6;border-color:#3A3F48}
+ .dark .hero .bt.pri{color:#0E1014;background:#F1F3F6;border-color:#F1F3F6}
+}
+
+/* ---- round 4: name + title over the photo on phones ---- */
+@media screen and (max-width:839px){
+ .hero{position:relative}
+ .hbg{height:72vw!important;object-position:100% 30%!important}
+ .hname{display:contents}
+ .hid{position:absolute;left:var(--gx);top:0;height:72vw;display:flex;flex-direction:column;justify-content:center}
+ .hid{max-width:48vw}
+ .hid h1{font-size:30pt!important;line-height:1.02!important;color:#141414!important}
+ .hid .rule{margin:10px 0}
+ .hid .tag{color:#4a4a4a!important;font-size:12pt}
+ .dark .hid .rule{background:#141414!important;opacity:.45!important}
+ .hname .hsum{padding:24px var(--gx) 0;margin:0}
+ .hname .btns{padding:0 var(--gx)}
+}
+
+/* ---- round 4b: top menu continues the photo's gray; normal bar once past the photo ---- */
+.top{transition:background-color .25s ease}
+@media screen{
+ .top:not(.scrolled){background:url("assets/hero-top.png") center top/8.5in 100% no-repeat,linear-gradient(90deg,#dddddd 50%,#dddddd 50%)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .top:not(.scrolled) .logo,.top:not(.scrolled) .tt{color:#141414!important}
+ .top:not(.scrolled) nav a{color:#4a4a4a!important}
+}
+@media screen and (max-width:839px){
+ .top:not(.scrolled){background:url("assets/hero-top.png") right top/170vw 100% no-repeat,#dddddd!important}
+}
+
+/* ---- round 5: footer contact list, serif menu link ---- */
+.top nav a{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:16px}
+@media screen{.hcontact.hc2{font-size:10pt}.hcontact.hc2 svg{width:14px;height:14px}}
+.dark .hcontact.hc2,.dark .hcontact.hc2 svg{color:#A3A8B2}
+.dark .hcontact.hc2{border-color:rgba(241,243,246,.25)}
+
+/* ---- round 6: handwritten yk. logo ---- */
+.logo{display:flex;align-items:center;line-height:0}
+.logo img{height:44px;width:auto;display:block;margin:-4px 0}
+.dark .top.scrolled .logo img{filter:invert(1)}
+
+/* ---- round 7: dark mode photo (background inverted to dark) ---- */
+
+
+@media screen{
+ .dark .top:not(.scrolled) .logo img{filter:invert(1)}
+ .dark .top:not(.scrolled) .tt{color:#F1F3F6!important}
+ .dark .top:not(.scrolled) nav a{color:#A3A8B2!important}
+ .dark .hname h1,.dark .hname .tag,.dark .hid h1,.dark .hid .tag{color:#F1F3F6!important}
+ .dark .hname .hsum{color:#A3A8B2}
+ .dark .hname .rule,.dark .hid .rule{background:#F1F3F6!important;opacity:.35!important}
+ .dark .hero .bt{color:#F1F3F6;border-color:#3A3F48}
+ .dark .hero .bt.pri{color:#0E1014;background:#F1F3F6;border-color:#F1F3F6}
+}
+@media screen and (max-width:839px){
+}
+
+/* ---- round 8: dark mode page below the photo is pure black ---- */
+html.dark,html.dark body{background:#0b0b0b!important}
+.dark .top.scrolled{background:rgba(11,11,11,.88)!important}
+.dark .pg .bt.pri,.dark .hero .bt.pri{color:#000}
+@media screen and (max-width:839px){.dark .herobg{background-image:none!important}}
+
+/* ---- round 9: dark mode keeps the light photo; only the page below turns black ---- */
+@media screen{
+ .dark .herobg{background-image:url("assets/hero-edge-l.png"),url("assets/hero-edge-r.png")!important}
+ .dark .top:not(.scrolled){background:url("assets/hero-top.png") center top/8.5in 100% no-repeat,linear-gradient(90deg,#dddddd 50%,#dddddd 50%)!important}
+ .dark .top:not(.scrolled) .logo img{filter:none}
+ .dark .top:not(.scrolled) .tt{color:#141414!important}
+ .dark .top:not(.scrolled) nav a{color:#4a4a4a!important}
+ .dark .hname h1,.dark .hid h1{color:#141414!important}
+ .dark .hname .tag,.dark .hid .tag{color:#4a4a4a!important}
+ .dark .hname .rule,.dark .hid .rule{background:#141414!important;opacity:.45!important}
+ .dark .hname .hsum{color:#4a4a4a}
+ .dark .hero .bt{color:#14161A;border-color:#C4C7CD}
+ .dark .hero .bt.pri{color:#F7F7F5;background:#14161A;border-color:#14161A}
+}
+@media screen and (max-width:839px){
+ .dark .herobg{background-image:none!important}
+ .dark .top:not(.scrolled){background:url("assets/hero-top.png") right top/170vw 100% no-repeat,#dddddd!important}
+ .dark .hname .hsum{color:#A3A8B2}
+ .dark .hero .bt{color:#F1F3F6;border-color:#3A3F48}
+ .dark .hero .bt.pri{color:#000;background:#F1F3F6;border-color:#F1F3F6}
+}
+
+/* ---- round 10: dark mode uses the dark portrait with a clean solid background ---- */
+.hbg-dark{display:none!important}
+.dark .hbg-light{display:none!important}
+.dark .hbg-dark{display:block!important}
+@media screen{
+ .dark .herobg{background:#2c2d2f!important}
+ .dark .top:not(.scrolled){background:#2c2d2f!important}
+ .dark .top:not(.scrolled) .logo img{filter:invert(1)}
+ .dark .top:not(.scrolled) .tt{color:#F1F3F6!important}
+ .dark .top:not(.scrolled) nav a{color:#C9CCD2!important}
+ .dark .hname h1,.dark .hid h1{color:#F1F3F6!important}
+ .dark .hname .tag,.dark .hid .tag{color:#C9CCD2!important}
+ .dark .hname .rule,.dark .hid .rule{background:#F1F3F6!important;opacity:.4!important}
+ .dark .hname .hsum{color:#C9CCD2}
+ .dark .hero .bt{color:#F1F3F6;border-color:#7A7D84}
+ .dark .hero .bt.pri{color:#000;background:#F1F3F6;border-color:#F1F3F6}
+}
+@media screen and (max-width:839px){
+ .dark .herobg{background:none!important}
+ .dark .hname .hsum{color:#A3A8B2}
+ .dark .hero .bt{color:#F1F3F6;border-color:#3A3F48}
+}
+
+/* ---- round 11: phones put overview + icon buttons over the photo ---- */
+.hero .bt svg{display:none}
+@media screen and (max-width:839px){
+ .hero{display:block!important;position:relative!important;background:#dddddd;height:auto!important;padding:52px var(--gx) 30px!important;overflow:hidden!important}
+ .dark .hero{background:#2c2d2f}
+ .hero .hbg{position:absolute!important;left:auto!important;top:auto!important;bottom:0!important;height:var(--ph)!important;width:calc(var(--ph) * 2.3622)!important;max-width:none!important;right:calc(8px - var(--ph) * 2.3622 * 0.077)!important;object-fit:fill!important}
+ .hname{display:block!important;position:relative!important;z-index:1;left:0!important;right:auto!important;margin:0!important;width:43vw!important;max-width:210px;padding:0!important;top:auto!important}
+ .hid{position:static!important;height:auto!important;max-width:none!important;display:block!important}
+ .hid h1{font-size:30pt!important;max-width:4.2em}
+ .hname .hsum{padding:16px 0 0!important;margin:0!important;font-size:9.5pt!important;line-height:1.55;color:#4a4a4a!important}
+ .dark .hname .hsum{color:#C9CCD2!important}
+ .hname .btns{padding:0!important;margin-top:18px;gap:8px}
+ .hero .bt{width:38px;height:34px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}
+ .hero .bt svg{display:block;width:18px;height:18px}
+ .hero .bt .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .hero .bt:not(.pri){border-color:#9a9da3}
+ .dark .hero .bt{color:#F1F3F6!important;border-color:#7A7D84!important}
+ .dark .hero .bt.pri{color:#000!important;background:#F1F3F6!important;border-color:#F1F3F6!important}
+}
+
+/* ---- round 13: photo backgrounds are flat 221 / 45 so they meet the side colors exactly ---- */
+
+/* ---- round 14: 16px above the logo ---- */
+.top-in{padding-top:18px!important}
+
+/* ---- round 15: logo 8px lower ---- */
+.logo{position:relative;top:6px}
+
+/* ---- round 16: Material 3 window margins (compact 16px, medium 24px) ---- */
+:root{--gx:16px;--ph:min(82vw,336px)}
+@media screen and (min-width:600px){:root{--gx:24px}}
+
+@media screen and (max-width:839px){body{max-width:none!important}.hero,.pg,.top-in{max-width:none!important;width:100%!important}.top:not(.scrolled){background:#dddddd!important}.dark .top:not(.scrolled){background:#2c2d2f!important}}
+/* ---- round 17: tablet (600-839px): one-line name, wider text column ---- */
+@media screen and (min-width:600px) and (max-width:839px){
+ .hid h1{max-width:none!important;white-space:nowrap}
+ .hname{width:54vw!important;max-width:440px!important;top:40px!important}
+ .hname .hsum{max-width:min(360px, calc(100vw - var(--ph) * 0.62 - 80px))!important}
+ .hero{min-height:calc(var(--ph) + 28px)!important}
+ :root{--ph:380px}
+ .hero .hbg{right:calc(40px - var(--ph) * 2.3622 * 0.077)!important}
+}
+
+/* ---- round 18: work stage ---- */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.vt-t{view-transition-name:golf-title}
+.vt-m{view-transition-name:golf-media}
+.wt h3 a{color:inherit;text-decoration:none}
+.wt h3 a:hover{opacity:.7}
+.wi a{cursor:pointer}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
+.wsec{container-type:inline-size;margin:8px 0 64px}
+.wtabs{display:flex;align-items:center;gap:12px;margin:-8px 0 16px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.wtabs::-webkit-scrollbar{display:none}
+.wtabs button{background:none;border:0;padding:12px 0;font:inherit;font-size:10pt;color:#9a9a9a;cursor:pointer;transition:color .2s}
+.wtabs button:hover,.wtabs button.on{color:#111}
+.wtabs button.on{font-weight:500}
+.wsep{color:#d0d0d0;font-size:9pt}
+.dark .wtabs button{color:#5c616a}
+.dark .wtabs button:hover,.dark .wtabs button.on{color:#F1F3F6}
+.dark .wsep{color:#2a2e35}
+.wstage[hidden]{display:none}
+.wstage.solo{grid-template-columns:1fr}
+.wsec .wstage{margin:0}
+.wsec .wnav2{align-self:end;height:calc((100cqw - 96px)*10/16);justify-content:center;align-items:center;padding-right:16px}
+.wsec .wnav2 ul{align-items:center}
+.wsec .wnav2 li button{text-align:center}
+.wsec .wa{margin:0}
+.wstage{position:relative;display:grid;grid-template-columns:1fr 64px;gap:32px;align-items:end;margin:8px 0 64px}
+.wslides{position:relative;min-height:0}
+.ws{display:none;grid-template-columns:1fr;gap:16px;animation:wfade .45s ease}
+.ws.on{display:grid}
+@keyframes wfade{from{opacity:0}to{opacity:1}}
+.wt h3{font-size:19pt;margin:0 0 8px}
+.wt p{margin:0;font-size:8.6pt;color:#777;line-height:1.5}
+.wt .wr{margin-top:4px}
+.wl{display:inline-block;margin-top:14px;font-size:8.6pt;color:#111;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.wi{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#ececec;display:flex;align-items:center;justify-content:center}
+.wi a{display:block;width:100%;height:100%}
+.wi img{width:100%;height:100%;object-fit:cover;display:block}
+.wi .ph{font-family:"Source Serif 4",serif;font-style:italic;font-size:15px;color:#a8a8a8}
+.wnav2{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.wnav2 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.wnav2 li button{background:none;border:0;padding:8px 0;text-align:left;font:inherit;font-size:9pt;color:#9a9a9a;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.wnav2 li button:hover{color:#111}
+.wnav2 li button.on{color:#111;font-weight:500}
+.wnav2 li.sub button{padding:4px 0 4px 12px;font-size:8.6pt}
+.wa{background:none;border:0;color:#777;cursor:pointer;padding:8px 0;margin-left:-1px;line-height:0}
+.wa:hover{color:#111}
+.dark .wt p{color:#737985}
+.dark .wl,.dark .wnav2 li button:hover,.dark .wa:hover{color:#F1F3F6}
+.dark .wi{background:#16181b}
+.dark .wi .ph{color:#5c616a}
+.dark .wnav2 li button{color:#5c616a}
+.dark .wnav2 li button.on{color:#F1F3F6}
+@media (max-width:839px){
+ .wtabs{gap:8px;margin:-8px calc(-1*var(--gx)) 16px;padding:0 var(--gx)}
+ .wstage{grid-template-columns:1fr;gap:16px}
+ .ws{grid-template-columns:1fr;gap:16px}
+ .wt h3{font-size:16pt}
+ .wnav2{flex-direction:row;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;margin:0 calc(-1*var(--gx));padding:0 var(--gx)}
+ .wnav2::-webkit-scrollbar{display:none}
+ .wnav2 ul{flex-direction:row;gap:24px}
+ .wnav2 li button{padding:16px 0}
+ .wnav2 li.sub button{padding:16px 0;font-size:9pt}
+ .wa{display:none}
+ .wsec .wnav2 ul{align-items:center}
+ .wsec .wnav2{order:1;height:auto;align-self:auto;justify-content:flex-start;align-items:center;padding-right:0;margin:0 calc(-1*var(--gx));padding:0 var(--gx)}
+ .wsec .wnav2 li button{padding:16px 0}
+ .wslides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--gx));padding:0 var(--gx);scroll-padding-left:var(--gx)}
+ .wslides::-webkit-scrollbar{display:none}
+ .ws,.ws.on{display:grid;flex:0 0 84%;scroll-snap-align:start;animation:none}
+ .wi{border-radius:8px}
+ .wstage.solo .ws{flex-basis:100%}
+}
+
+/* ---- case study ---- */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.cs{padding-top:72px!important}
+.cs-back{display:inline-flex;align-items:center;gap:8px;font-size:9pt;color:#777;text-decoration:none;padding:12px 0;margin:0 0 24px}
+.cs-back:hover{color:#111}
+.cs-meta{font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:#888;margin:0 0 12px}
+.cs h1{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;font-size:40pt;line-height:1.05;letter-spacing:-.01em;margin:0 0 16px;color:#1c1d20;view-transition-name:golf-title}
+.cs-lede{font-family:"Source Serif 4",Georgia,serif;font-size:15pt;line-height:1.4;color:#1c1d20;margin:0 0 40px;max-width:30em;text-wrap:pretty}
+.cs-media{margin:0 0 16px}
+.cs-media .fr{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#ececec;view-transition-name:golf-media}
+.cs-media img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-media figcaption{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:9.5pt;color:#777;margin-top:12px}
+.cs-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px 0;padding:16px 0;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4}
+.cs-facts dt{font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:#888;margin:0 0 8px}
+.cs-facts dd{margin:0;font-size:10pt;color:#1c1d20}
+.cs-intro{font-size:10.5pt;line-height:1.7;color:#333;margin:0 0 64px;max-width:38em}
+.cs-sec{margin:0 0 64px}
+.cs-list{list-style:none;margin:0;padding:0}
+.cs-list li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid #efefef;font-size:10pt;line-height:1.6;color:#444}
+.cs-list li b{font-weight:500;color:#1c1d20}
+.cs-next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4}
+.cs-next a{color:#1c1d20;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:15pt}
+.cs-next a:hover{opacity:.7}
+.cs-next span{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:#888;margin-bottom:4px}
+.cs-in{opacity:0;transform:translateY(16px);animation:csin .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes csin{to{opacity:1;transform:none}}
+.cs-rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.cs-rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cs-in,.cs-rv{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}::view-transition-group(*){animation:none!important}}
+.dark .cs h1,.dark .cs-lede,.dark .cs-facts dd,.dark .cs-list li b,.dark .cs-next a{color:#F1F3F6}
+.dark .cs-intro,.dark .cs-list li{color:#C9CCD2}
+.dark .cs-back,.dark .cs-media figcaption{color:#737985}
+.dark .cs-back:hover{color:#F1F3F6}
+.dark .cs-facts,.dark .cs-next{border-color:#1F232A}
+.dark .cs-list li{border-color:#16181b}
+.dark .cs-media .fr{background:#16181b}
+@media (max-width:839px){.cs{padding-top:56px!important}.cs h1{font-size:30pt}.cs-lede{font-size:13pt}}
+@media (max-width:599px){.cs-facts{grid-template-columns:1fr 1fr}.cs-list li{grid-template-columns:1fr;gap:4px}.cs-next a{font-size:13pt}}
+</style></head><body><header class="top scrolled"><div class="top-in"><a class="logo" href="index.html" aria-label="Yoonjee Kang, home"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="index.html#work">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
+<main id="doc"><div class="pg cs">
+<a class="cs-back cs-in" href="index.html#work" style="animation-delay:.05s"><span aria-hidden="true">&#8592;</span> Work</a>
+<p class="cs-meta cs-in" style="animation-delay:.1s">Wavve Inc. · Live sports streaming · 2026</p>
+<h1>Wavve Golf</h1>
+<p class="cs-lede cs-in" style="animation-delay:.2s">A golf hub inside an OTT app, built for viewers who leave the game on.</p>
+<figure class="cs-media"><div class="fr"><img src="assets/wavve-golf-flow.webp" alt="User flow: golf hub, tour pages, live detail, leaderboard, and player scorecards"></div><figcaption class="cs-in" style="animation-delay:.45s">User flow. From the golf hub to tour pages, live detail, leaderboard, and player scorecards.</figcaption></figure>
+<dl class="cs-facts cs-rv"><div><dt>Role</dt><dd>Product &amp; Design Lead</dd></div><div><dt>Timeline</dt><dd>Jan – Jun 2026</dd></div><div><dt>Platforms</dt><dd>Mobile app, PC, TV</dd></div></dl>
+<p class="cs-intro cs-rv">Golf was a new vertical for Wavve. I led the launch of a golf hub for the KLPGA and KPGA tours: live channels, real-time tournament data, and highlight clips. Three months from kickoff to the season opener.</p>
+<section class="cs-sec cs-rv"><div class="lbl">The challenge</div><ul class="cs-list"><li><b>New vertical, fixed deadline.</b><span>Live before the domestic season opener, Apr 2.</span></li><li><b>Lean-back viewers.</b><span>They leave the game on and look up for the decisive moments. They need rank and score, not stats.</span></li><li><b>Three platforms at once.</b><span>Mobile, PC, and TV, with tournament data from a third party.</span></li><li><b>No fixed end time.</b><span>Playoffs run past the scheduled slot.</span></li></ul></section>
+<section class="cs-sec cs-rv"><div class="lbl">My contribution</div><ul class="cs-list"><li><b>Roadmap.</b><span>Goals and a four-phase release plan timed to the tour calendar.</span></li><li><b>Launch without a release.</b><span>Phase 1 ran on the existing hub to prove live stability first.</span></li><li><b>Data scope.</b><span>Schedule, leaderboard, pairings via a third-party API. Round detail and cumulative ranking cut.</span></li><li><b>Clips.</b><span>A new content type: four clip types, a ranking band, YouTube distribution.</span></li><li><b>Playoff fix.</b><span>Rebroadcast rights secured through the content team, manual operator assigned. No repeat.</span></li><li><b>Delivery.</b><span>Live before the opener. Full scope by Jun 11.</span></li></ul></section>
+<nav class="cs-next cs-rv" aria-label="More"><a href="index.html#work"><span>Back to</span>All work</a><a href="mailto:yoonjeekang@gmail.com" style="text-align:right"><span>Next step</span>Let&#8217;s talk &#8594;</a></nav>
+<div class="hello" id="contact"><h2>Say hello.</h2><div class="hcontact hc2"><a class="cr" href="mailto:yoonjeekang@gmail.com"><span>yoonjeekang@gmail.com</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="0.5"></rect><path d="M1.8 4l6.2 5 6.2-5"></path></svg></a><a class="cr" href="tel:+13473835894"><span>+1 347 383 5894</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9"></rect><rect x="1.5" y="3.5" width="5" height="4"></rect><path d="M6.5 5.5h8M1.5 9.5h13"></path></svg></a><a class="cr" href="tel:+821075974845"><span>+82 10 7597 4845</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9"></rect><circle cx="8" cy="8" r="2.2"></circle><path d="M5.8 8a1.1 1.1 0 0 1 2.2 0a1.1 1.1 0 0 0 2.2 0"></path><path d="M3.2 5.2l.9.9M12.8 5.2l-.9.9M3.2 10.8l.9-.9M12.8 10.8l-.9-.9"></path></svg></a><a class="cr" href="https://www.linkedin.com/in/yoonjee-kang-7599b330"><span>LinkedIn</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M5 7v4.5"></path><circle cx="5" cy="4.9" r="0.35" fill="currentColor"></circle><path d="M7.8 11.5V7M7.8 9.2c0-1.4.8-2.2 1.9-2.2s1.8.7 1.8 2v2.5"></path></svg></a></div></div>
+
+</div></main><script>
+(function(){var r=document.documentElement,b=document.getElementById('tt');
+function a(d){r.classList.toggle('dark',d);b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
+var d=false;try{d=localStorage.getItem('yk-theme')==='dark'}catch(e){}a(d);
+b.addEventListener('click',function(){d=!d;a(d);try{localStorage.setItem('yk-theme',d?'dark':'light')}catch(e){}});})();
+</script><script>(function(){var els=document.querySelectorAll('.cs-rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vis')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){io.observe(e)})})();</script></body></html>
