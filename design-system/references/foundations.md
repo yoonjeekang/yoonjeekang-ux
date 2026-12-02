@@ -43,8 +43,32 @@ The hero surface must be the exact value of the photo background. If the photo c
 - One centered column, 8.5in (816px) wide, with 0.85in side margins on desktop. It follows a 12-column grid with 0.2in gutters.
 - The hero band is full-bleed. Its color continues to the window edges on both sides, and the content stays in the column.
 - The top bar sits over the hero in the hero color. Once it scrolls past the hero, it switches to the page color with a slight translucency.
-- Phones are 820px and below, with a 22px gutter. Text sits on the left (about 43vw) and the portrait is anchored bottom right, never cropped at the shoulder.
+- Phones and tablets are under 840px (Material 3 compact and medium), with a 16px margin under 600px and 24px from 600px. Text sits on the left (about 43vw) and the portrait is anchored bottom right, never cropped at the shoulder.
 
-## Spacing
+## Spacing (based on Material Design 3)
 
-Use a 4px base: 4, 8, 12, 16, 24, 32, 48, 64 and 96. Space sections with a label plus a hairline, not with large gaps or boxes.
+- **Base unit:** 4dp. Most spacing follows the 8dp rhythm, and 4dp is for tight pairs such as an icon and its label.
+- **Scale (`--yk-space-*`):** 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80 and 96px.
+
+Typical uses:
+
+| Use | Value |
+|---|---|
+| Icon and label, rule offsets | 4 |
+| Button gap, list item gap | 8 |
+| Label padding, rule margin | 12 |
+| Default gap inside a block | 16 |
+| Gap between blocks in a section | 24 |
+| Section gap (compact / expanded) | 48 / 64 |
+| Closing "Say hello." block | 96 |
+
+**Window size classes (M3):**
+
+| Class | Width | Side margin |
+|---|---|---|
+| Compact | under 600px | 16px |
+| Medium | 600 to 839px | 24px |
+| Expanded | 840px and up | 24px minimum; the content column is 816px with 0.85in inner margins |
+
+- The pane spacer is 24px. Interactive targets are at least 48×48px (an icon button can look 38×34, but its hit area should reach 48px).
+- Use spacing to separate sections. Don't add boxes.

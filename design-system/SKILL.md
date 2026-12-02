@@ -37,7 +37,8 @@ A quiet, editorial system for Yoonjee Kang's personal products: portfolio site, 
 | Buttons | Inter 500 8.6pt, padding 7px 13px, radius 7px; one primary (filled), the rest outline |
 | Icon buttons (phones) | 38×34, radius 7px, 18px line icon, the label kept for screen readers |
 | Icons | 16px grid line icons, stroke 1–1.1, round caps and joins, `currentColor` |
-| Mobile | breakpoint 820px, 22px side gutter |
+| Spacing | Material 3 style 4dp scale: 4, 8, 12, 16, 24, 32, 48, 64, 96 (`--yk-space-*`) |
+| Mobile | Material 3 window classes: compact under 600px (16px margin), medium 600–839px (24px), expanded 840px and up |
 
 ## Dark mode
 

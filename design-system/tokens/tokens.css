@@ -35,15 +35,33 @@
   /* Layout */
   --yk-content-max:  8.5in;  /* 816px column, centered */
   --yk-margin-x:     0.85in; /* desktop side margin inside the column */
-  --yk-gutter-mobile: 22px;
-  --yk-breakpoint:   820px;
+  --yk-gutter-mobile: 16px;  /* Material 3 compact margin */
+  --yk-breakpoint:   840px;  /* Material 3 expanded starts at 840px */
   --yk-hero-h:       3.6in;
   --yk-topbar-pt:    18px;
   --yk-logo-h:       44px;
 
-  /* Space (4px base) */
-  --yk-s1: 4px; --yk-s2: 8px; --yk-s3: 12px; --yk-s4: 16px;
-  --yk-s5: 24px; --yk-s6: 32px; --yk-s7: 48px; --yk-s8: 64px; --yk-s9: 96px;
+  /* Space: Material Design 3 style, 4dp base, 8dp rhythm */
+  --yk-space-0: 0px;
+  --yk-space-1: 4px;   /* icon-to-label, tight pairs */
+  --yk-space-2: 8px;   /* button gap, list item gap */
+  --yk-space-3: 12px;  /* label padding, rule margin */
+  --yk-space-4: 16px;  /* default gap; compact window margin */
+  --yk-space-5: 20px;
+  --yk-space-6: 24px;  /* medium/expanded window margin, pane spacer */
+  --yk-space-7: 32px;
+  --yk-space-8: 40px;
+  --yk-space-9: 48px;  /* section gap (compact) */
+  --yk-space-10: 64px; /* section gap (expanded) */
+  --yk-space-11: 80px;
+  --yk-space-12: 96px; /* closing block gap */
+
+  /* Window size classes and margins (Material 3) */
+  --yk-margin-compact: 16px;   /* width < 600px */
+  --yk-margin-medium: 24px;    /* 600 to 839px */
+  --yk-margin-expanded: 24px;  /* 840px and up, inside the 816px column the page uses 0.85in */
+  --yk-pane-spacer: 24px;
+  --yk-touch-target: 48px;     /* minimum hit area */
 
   /* Shape */
   --yk-radius: 7px;          /* buttons, icon buttons */
