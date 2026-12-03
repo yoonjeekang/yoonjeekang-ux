@@ -382,9 +382,8 @@ body{margin:0}
 .sx-m.on{opacity:1;transform:none;z-index:1}
 .sx-m img,.sx-m video{width:100%;height:100%;object-fit:cover;display:block}
 .sx-lk{display:block;width:100%;height:100%}
-.sx-golf{view-transition-name:golf-media}
-.sx-nav{view-transition-name:projnav}.sx-t.on[data-i="0"]{view-transition-name:projtitle}
-::view-transition-group(projnav),::view-transition-old(projnav),::view-transition-new(projnav),::view-transition-group(projtitle),::view-transition-old(projtitle),::view-transition-new(projtitle){animation:none}
+.sx-golf.on{view-transition-name:golf-media}
+.sx-nav{view-transition-name:projnav}.sx-t.on{view-transition-name:projtitle}
 .sx-ph{display:flex;align-items:center;justify-content:center;background:#e6e6e6}
 .sx-soon{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#888}
 .sx-nav{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
@@ -434,12 +433,17 @@ body{margin:0}
 /* ---- page transitions ---- */
 @view-transition{navigation:auto}
 .top{view-transition-name:topbar}
-::view-transition-group(topbar),::view-transition-old(topbar),::view-transition-new(topbar){animation:none}
-::view-transition-old(root){animation:vtout .22s ease both}
-::view-transition-new(root){animation:vtin .42s cubic-bezier(.2,.7,.2,1) .12s both}
-::view-transition-group(golf-media){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(topbar){animation:none}
+::view-transition-old(topbar),::view-transition-new(topbar){animation:none}
+::view-transition-old(topbar):only-child{animation:vtout .25s ease both}
+::view-transition-new(topbar):only-child{animation:vtin .45s ease .1s both}
+::view-transition-old(root){animation:vtout .25s ease both}
+::view-transition-new(root){animation:vtin .45s ease .1s both}
+::view-transition-old(golf-media),::view-transition-new(golf-media){animation-duration:.5s;height:100%;object-fit:cover}
+::view-transition-old(projnav),::view-transition-new(projnav),::view-transition-old(projtitle),::view-transition-new(projtitle){animation-duration:.35s}
 @keyframes vtout{to{opacity:0}}
-@keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+@keyframes vtin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body><header class="top scrolled"><div class="top-in"><a class="logo" href="index.html" aria-label="Yoonjee Kang, home"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="work.html" aria-current="page">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
 <main id="doc">

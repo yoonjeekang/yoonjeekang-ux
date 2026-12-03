@@ -362,16 +362,21 @@ html.dark,html.dark body{background:#0b0b0b!important}
 /* ---- page transitions ---- */
 @view-transition{navigation:auto}
 .top{view-transition-name:none}
-::view-transition-group(topbar),::view-transition-old(topbar),::view-transition-new(topbar){animation:none}
-::view-transition-old(topbar):only-child{animation:vtout .22s ease both}
-::view-transition-old(root){animation:vtout .22s ease both}
-::view-transition-new(root){animation:vtin .42s cubic-bezier(.2,.7,.2,1) .12s both}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(topbar){animation:none}
+::view-transition-old(topbar),::view-transition-new(topbar){animation:none}
+::view-transition-old(topbar):only-child{animation:vtout .25s ease both}
+::view-transition-new(topbar):only-child{animation:vtin .45s ease .1s both}
+::view-transition-old(root){animation:vtout .25s ease both}
+::view-transition-new(root){animation:vtin .45s ease .1s both}
+::view-transition-old(golf-media),::view-transition-new(golf-media){animation-duration:.5s;height:100%;object-fit:cover}
+::view-transition-old(projnav),::view-transition-new(projnav),::view-transition-old(projtitle),::view-transition-new(projtitle){animation-duration:.35s}
 @keyframes vtout{to{opacity:0}}
 @keyframes vtin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 /* ---- go-dark to work ---- */
-.yk-go-dark{position:fixed;inset:0;z-index:100;background:#0b0b0b;opacity:0;pointer-events:none;transition:opacity .45s cubic-bezier(.4,0,.2,1)}
+.yk-go-dark{position:fixed;inset:0;z-index:100;background:#0b0b0b;opacity:0;pointer-events:none;transition:opacity .35s cubic-bezier(.4,0,.2,1)}
 .yk-go-dark.on{opacity:1}
 .top-in{max-width:1600px!important;padding-left:48px!important;padding-right:48px!important}
 @media (max-width:1199px){.top-in{padding-left:24px!important;padding-right:24px!important}}
@@ -412,7 +417,7 @@ function go(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;if(matchMedi
  e.preventDefault();var h=this.href,o=document.createElement('div');o.className='yk-go-dark';document.body.appendChild(o);
  var t=document.querySelector('.top');
  requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('on')})});
- setTimeout(function(){location.href=h},460)}
+ setTimeout(function(){location.href=h},360)}
 for(var i=0;i<a.length;i++)a[i].addEventListener('click',go);
 addEventListener('pageshow',function(){var o=document.querySelectorAll('.yk-go-dark');for(var i=0;i<o.length;i++)o[i].remove();var t=document.querySelector('.top');});
 })();

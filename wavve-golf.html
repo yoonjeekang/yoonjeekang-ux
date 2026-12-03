@@ -364,12 +364,15 @@ html.dark,html.dark body{background:#0b0b0b!important}
 /* ---- case study ---- */
 @view-transition{navigation:auto}
 .top{view-transition-name:topbar}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-group(topbar){animation:none}
 ::view-transition-old(topbar),::view-transition-new(topbar){animation:none}
-::view-transition-old(root){animation:vtout .22s ease both}
-::view-transition-new(root){animation:vtin .42s cubic-bezier(.2,.7,.2,1) .12s both}
-::view-transition-group(golf-media){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(topbar):only-child{animation:vtout .25s ease both}
+::view-transition-new(topbar):only-child{animation:vtin .45s ease .1s both}
+::view-transition-old(root){animation:vtout .25s ease both}
+::view-transition-new(root){animation:vtin .45s ease .1s both}
 ::view-transition-old(golf-media),::view-transition-new(golf-media){animation-duration:.5s;height:100%;object-fit:cover}
+::view-transition-old(projnav),::view-transition-new(projnav),::view-transition-old(projtitle),::view-transition-new(projtitle){animation-duration:.35s}
 @keyframes vtout{to{opacity:0}}
 @keyframes vtin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
@@ -396,9 +399,8 @@ a.sx-ch:hover{color:#1c1d20}
 .dark .sx-n{color:#4a4e56}.dark .sx-n.on{color:#F1F3F6}.dark .sx-n:hover{color:#C9CCD2}
 .dark .sx-ch{color:#5c616a}.dark a.sx-ch:hover{color:#F1F3F6}
 .cs-nav{view-transition-name:projnav}.cs-left .sx-t{view-transition-name:projtitle}
-::view-transition-group(projnav),::view-transition-old(projnav),::view-transition-new(projnav),::view-transition-group(projtitle),::view-transition-old(projtitle),::view-transition-new(projtitle){animation:none}
-.cs-left,.cs-nav{opacity:.35;transition:opacity .3s ease}
-.cs-left:hover,.cs-nav:hover,.cs-nav:focus-within{opacity:1}
+.cs-nav .sx-n:not(.on),.cs-nav .sx-ch{opacity:.35;transition:opacity .3s ease}
+.cs-nav:hover .sx-n,.cs-nav:hover .sx-ch,.cs-nav:focus-within .sx-n{opacity:1}
 @media (max-width:1199px){.cs-wrap{padding:0 24px}}
 @media (max-width:839px){
  :root{--tb:68px}
@@ -435,7 +437,7 @@ a.sx-ch:hover{color:#1c1d20}
 .cs-next a{color:#1c1d20;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:15pt}
 .cs-next a:hover{opacity:.7}
 .cs-next span{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:#888;margin-bottom:4px}
-.cs-in{opacity:0;transform:translateY(16px);animation:csin .5s cubic-bezier(.2,.7,.2,1) forwards}
+.cs-in{opacity:0;animation:csin .5s ease forwards}
 @keyframes csin{to{opacity:1;transform:none}}
 .cs-rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .cs-rv.vis{opacity:1;transform:none}
