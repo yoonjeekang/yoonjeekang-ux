@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head>
-<meta name="robots" content="noindex"><meta charset="utf-8">
+<script>try{if(localStorage.getItem("yk-theme-work")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yoonjee Kang — Product Leader, Ads &amp; TV Experiences</title>
-<meta name="description" content="Yoonjee Kang, product leader with 15+ years in New York and Seoul, focused on streaming monetization, advertising products, and TV platform user experience.">
-<meta property="og:title" content="Yoonjee Kang — Product Leader, Ads &amp; TV Experiences">
-<meta property="og:description" content="Product leader with 15+ years in New York and Seoul. Streaming monetization, advertising products, and TV platform UX.">
+<title>Work — Yoonjee Kang</title>
+<meta name="description" content="Selected product and design work by Yoonjee Kang across streaming, live sports, advertising and TV.">
+<meta property="og:title" content="Work — Yoonjee Kang">
+<meta property="og:description" content="Selected product and design work by Yoonjee Kang across streaming, live sports, advertising and TV.">
 <meta property="og:image" content="https://yoonjeekang.com/assets/hero.jpg">
-<meta property="og:url" content="https://yoonjeekang.com/">
+<meta property="og:url" content="https://yoonjeekang.com/work.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style id="st">
@@ -360,12 +360,42 @@ html.dark,html.dark body{background:#0b0b0b!important}
  :root{--ph:380px}
  .hero .hbg{right:calc(40px - var(--ph) * 2.3622 * 0.077)!important}
 }
-
 /* ---- round 18: work stage ---- */
-.wstage{position:relative;display:grid;grid-template-columns:1fr 160px;gap:40px;align-items:center;width:min(1120px,calc(100vw - 2*var(--gx)));margin:8px 0 64px;left:50%;transform:translateX(-50%)}
-.wlb{position:relative;width:min(1120px,calc(100vw - 2*var(--gx)));left:50%;transform:translateX(-50%)}
+@view-transition{navigation:auto}
+.top{view-transition-name:topbar}
+::view-transition-group(topbar){animation:none}
+::view-transition-old(topbar),::view-transition-new(topbar){animation:none}
+::view-transition-old(root){animation:vtout .22s ease both}
+::view-transition-new(root){animation:vtin .42s cubic-bezier(.2,.7,.2,1) .12s both}
+::view-transition-group(golf-media){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(golf-media),::view-transition-new(golf-media){animation-duration:.5s;height:100%;object-fit:cover}
+@keyframes vtout{to{opacity:0}}
+@keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.vt-m{view-transition-name:golf-media}
+.wt h3 a{color:inherit;text-decoration:none}
+.wt h3 a:hover{opacity:.7}
+.wi a{cursor:pointer}
+.wsec{container-type:inline-size;margin:8px 0 64px}
+.wtabs{display:flex;align-items:center;gap:12px;margin:-8px 0 16px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.wtabs::-webkit-scrollbar{display:none}
+.wtabs button{background:none;border:0;padding:12px 0;font:inherit;font-size:10pt;color:#9a9a9a;cursor:pointer;transition:color .2s}
+.wtabs button:hover,.wtabs button.on{color:#111}
+.wtabs button.on{font-weight:500}
+.wsep{color:#d0d0d0;font-size:9pt}
+.dark .wtabs button{color:#5c616a}
+.dark .wtabs button:hover,.dark .wtabs button.on{color:#F1F3F6}
+.dark .wsep{color:#2a2e35}
+.wstage[hidden]{display:none}
+.wstage.solo{grid-template-columns:1fr}
+.wsec .wstage{margin:0}
+.wsec .wnav2{align-self:end;height:calc((100cqw - 96px)*10/16);justify-content:center;align-items:center;padding-right:16px}
+.wsec .wnav2 ul{align-items:center}
+.wsec .wnav2 li button{text-align:center}
+.wsec .wa{margin:0}
+.wstage{position:relative;display:grid;grid-template-columns:1fr 64px;gap:32px;align-items:end;margin:8px 0 64px}
 .wslides{position:relative;min-height:0}
-.ws{display:none;grid-template-columns:200px 1fr;gap:32px;align-items:center;animation:wfade .45s ease}
+.ws{display:none;grid-template-columns:1fr;gap:16px;animation:wfade .45s ease}
 .ws.on{display:grid}
 @keyframes wfade{from{opacity:0}to{opacity:1}}
 .wt h3{font-size:19pt;margin:0 0 8px}
@@ -381,7 +411,6 @@ html.dark,html.dark body{background:#0b0b0b!important}
 .wnav2 li button{background:none;border:0;padding:8px 0;text-align:left;font:inherit;font-size:9pt;color:#9a9a9a;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
 .wnav2 li button:hover{color:#111}
 .wnav2 li button.on{color:#111;font-weight:500}
-.wnav2 li.grp:not(:first-child){margin-top:16px}
 .wnav2 li.sub button{padding:4px 0 4px 12px;font-size:8.6pt}
 .wa{background:none;border:0;color:#777;cursor:pointer;padding:8px 0;margin-left:-1px;line-height:0}
 .wa:hover{color:#111}
@@ -392,64 +421,64 @@ html.dark,html.dark body{background:#0b0b0b!important}
 .dark .wnav2 li button{color:#5c616a}
 .dark .wnav2 li button.on{color:#F1F3F6}
 @media (max-width:839px){
- .wlb{width:auto;left:auto;transform:none}
- .wstage{grid-template-columns:1fr;width:auto;left:auto;transform:none;gap:16px}
+ .wtabs{gap:8px;margin:-8px calc(-1*var(--gx)) 16px;padding:0 var(--gx)}
+ .wstage{grid-template-columns:1fr;gap:16px}
  .ws{grid-template-columns:1fr;gap:16px}
- .ws .wi{order:-1}
  .wt h3{font-size:16pt}
  .wnav2{flex-direction:row;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;margin:0 calc(-1*var(--gx));padding:0 var(--gx)}
  .wnav2::-webkit-scrollbar{display:none}
  .wnav2 ul{flex-direction:row;gap:24px}
  .wnav2 li button{padding:16px 0}
- .wnav2 li.grp:not(:first-child){margin-top:0;margin-left:16px}
  .wnav2 li.sub button{padding:16px 0;font-size:9pt}
  .wa{display:none}
- .wnav2{order:-1;margin:-8px calc(-1*var(--gx)) 0}
+ .wsec .wnav2 ul{align-items:center}
+ .wsec .wnav2{order:1;height:auto;align-self:auto;justify-content:flex-start;align-items:center;padding-right:0;margin:0 calc(-1*var(--gx));padding:0 var(--gx)}
+ .wsec .wnav2 li button{padding:16px 0}
  .wslides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--gx));padding:0 var(--gx);scroll-padding-left:var(--gx)}
  .wslides::-webkit-scrollbar{display:none}
  .ws,.ws.on{display:grid;flex:0 0 84%;scroll-snap-align:start;animation:none}
  .wi{border-radius:8px}
+ .wstage.solo .ws{flex-basis:100%}
 }
-</style></head><body><header class="top"><div class="top-in"><a class="logo" href="#top" aria-label="Yoonjee Kang, back to top"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="#work">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
-<main id="doc">
-<div class="herobg" id="top"><section class="hero"><img class="hbg hbg-light" src="assets/hero.jpg?v=13" alt="Portrait of Yoonjee Kang"><img class="hbg hbg-dark" src="assets/hero-dark.jpg?v=19" alt="Portrait of Yoonjee Kang">
-<div class="hname"><div class="hid"><h1>Yoonjee Kang</h1><div class="rule"></div><div class="tag">Product leader</div></div><p class="hsum">Product leader with deep design expertise, creative problem-solving, and a drive to make things happen.</p><div class="btns"><a class="bt pri" href="mailto:yoonjeekang@gmail.com" aria-label="Email"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="0.5"></rect><path d="M1.8 4l6.2 5 6.2-5"></path></svg><span class="bl">Email</span></a><a class="bt" href="https://www.linkedin.com/in/yoonjee-kang-7599b330" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M5 7v4.5"></path><circle cx="5" cy="4.9" r="0.35" fill="currentColor"></circle><path d="M7.8 11.5V7M7.8 9.2c0-1.4.8-2.2 1.9-2.2s1.8.7 1.8 2v2.5"></path></svg><span class="bl">LinkedIn</span></a></div></div>
-</section></div>
-<div class="pg"><div class="lbl">Prologue</div>
-<div class="sum prologue">
-<p class="dropcap">As AI reshapes how we work, I see my unconventional career path as a strength. Moving from advertising to product design and then to product management taught me to look at the same problem from different angles. I learned to understand what a brand needs to achieve, see where users struggle, and bring a team together to build a solution.</p>
-<p class="pull">In every role, the work started with the same question:<br>What problem are we trying to solve?</p>
-<p>The pace of AI development makes me nervous. I’m ready to let go of some of the tools and keyboard shortcuts I’ve relied on for years. What I’ll carry forward is the judgment I’ve built along the way, the eye for what works and a sense of which problems are worth solving. And when the answer is unclear, I still like to sit down with the people involved and work through it together.</p>
-</div>
-<div class="lbl wlb" id="work"><br>Work</div>
-<section class="wstage" aria-label="Work">
-<div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>Wavve</h3><p>Streaming platform / Leadership · 2022–Now</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="1"><div class="wt"><h3>Wavve Golf</h3><p>Live sports streaming · 2026</p></div><div class="wi"><a href="wavve-golf.html" aria-label="Wavve Golf case study"><img src="assets/wavve-golf-flow.webp" alt="Wavve Golf"></a></div></div><div class="ws" data-i="2"><div class="wt"><h3>Wavve ADs</h3><p>TF leadership / Advertising · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="3"><div class="wt"><h3>Wavve TV</h3><p>TV user experience design · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="4"><div class="wt"><h3>Wavve IVI</h3><p>In-vehicle user experience design · 2024</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="5"><div class="wt"><h3>CBS Sports</h3><p>Streaming product design · 2019–2022</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="6"><div class="wt"><h3>Live Streaming</h3><p>Live sports on mobile and connected TV</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="7"><div class="wt"><h3>Super Bowl</h3><p>Live event experience · 2021</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="8"><div class="wt"><h3>CBS Sports Design System</h3><p>Design system across platforms</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="9"><div class="wt"><h3>NBCUniversal</h3><p>Streaming product design · 2018</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div>
-<nav class="wnav2" aria-label="Projects"><button type="button" class="wa" data-d="-1" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 10l4-4 4 4"/></svg></button><ul><li class="grp"><button type="button" data-i="0" class="on" aria-current="true">Wavve</button></li><li class="sub"><button type="button" data-i="1">Golf</button></li><li class="sub"><button type="button" data-i="2">ADs</button></li><li class="sub"><button type="button" data-i="3">TV</button></li><li class="sub"><button type="button" data-i="4">IVI</button></li><li class="grp"><button type="button" data-i="5">CBS Sports</button></li><li class="sub"><button type="button" data-i="6">Live Streaming</button></li><li class="sub"><button type="button" data-i="7">Super Bowl</button></li><li class="sub"><button type="button" data-i="8">Design System</button></li><li class="grp"><button type="button" data-i="9">NBCUniversal</button></li></ul><button type="button" class="wa" data-d="1" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button></nav>
-</section>
-<script>(function(){var st=document.querySelector('.wstage');if(!st)return;var wr=st.querySelector('.wslides'),nv=st.querySelector('.wnav2'),ss=st.querySelectorAll('.ws'),bs=st.querySelectorAll('.wnav2 li button'),cur=0,mq=window.matchMedia('(max-width:839px)'),lock=0;
+
+/* ---- work landing ---- */
+.wk-page{padding-top:72px!important}
+.wk-h{margin:0 0 48px}
+.wk-h .cs-meta{font-family:Inter,sans-serif;font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:#888;margin:0 0 12px}
+.wk-h h1{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;font-size:40pt;line-height:1.05;letter-spacing:-.01em;margin:0 0 16px;color:#1c1d20}
+.wk-h p{font-family:"Source Serif 4",Georgia,serif;font-size:13pt;line-height:1.5;color:#444;margin:0;max-width:30em;text-wrap:pretty}
+.dark .wk-h h1{color:#F1F3F6}
+.dark .wk-h p{color:#C9CCD2}
+.wk-page .wsec{margin-top:0}
+.top nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.wk-in{opacity:0;transform:translateY(16px);animation:wkin .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wkin{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wk-in{opacity:1;transform:none;animation:none}}
+@media (max-width:839px){.wk-page{padding-top:56px!important}.wk-h h1{font-size:30pt}.wk-h p{font-size:12pt}}
+</style></head><body><header class="top scrolled"><div class="top-in"><a class="logo" href="index.html" aria-label="Yoonjee Kang, home"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="work.html" aria-current="page">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
+<main id="doc"><div class="pg wk-page">
+<div class="wk-h"><p class="cs-meta wk-in" style="animation-delay:.05s">Selected work · 2018 — 2026</p><h1 class="wk-in" style="animation-delay:.12s">Work</h1><p class="wk-in" style="animation-delay:.2s">Streaming platforms, live sports, advertising and TV, across Seoul and New York.</p></div>
+<div class="wk-in" style="animation-delay:.3s">
+<div class="wsec"><div class="wtabs" role="tablist" aria-label="Companies"><button type="button" role="tab" id="wtab0" aria-controls="wpan0" aria-selected="true" class="on">Wavve Inc.</button><span class="wsep" aria-hidden="true">|</span><button type="button" role="tab" id="wtab1" aria-controls="wpan1" aria-selected="false">Paramount International</button><span class="wsep" aria-hidden="true">|</span><button type="button" role="tab" id="wtab2" aria-controls="wpan2" aria-selected="false">Dentsu Creative</button></div>
+<section class="wstage" role="tabpanel" id="wpan0" aria-labelledby="wtab0"><div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3 class="vt-t"><a href="wavve-golf.html">Wavve Golf</a></h3><p>Live sports streaming · 2026</p></div><div class="wi vt-m"><a href="wavve-golf.html" aria-label="Wavve Golf case study"><img src="assets/wavve-golf-flow.webp" alt="Wavve Golf"></a></div></div><div class="ws" data-i="1"><div class="wt"><h3>Wavve ADs</h3><p>TF leadership / Advertising · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="2"><div class="wt"><h3>Wavve TV</h3><p>TV user experience design · 2025</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div><div class="ws" data-i="3"><div class="wt"><h3>Wavve IVI</h3><p>In-vehicle user experience design · 2024</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div><nav class="wnav2" aria-label="Wavve Inc. projects"><button type="button" class="wa" data-d="-1" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 10l4-4 4 4"/></svg></button><ul><li><button type="button" data-i="0" class="on" aria-current="true">Golf</button></li><li><button type="button" data-i="1">ADs</button></li><li><button type="button" data-i="2">TV</button></li><li><button type="button" data-i="3">IVI</button></li></ul><button type="button" class="wa" data-d="1" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button></nav></section>
+<section class="wstage solo" role="tabpanel" id="wpan1" aria-labelledby="wtab1" hidden><div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>CBS Sports</h3><p>Streaming product design · 2022</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div></section>
+<section class="wstage solo" role="tabpanel" id="wpan2" aria-labelledby="wtab2" hidden><div class="wslides"><div class="ws on" data-i="0"><div class="wt"><h3>NBCUniversal</h3><p>Streaming product design · 2018</p></div><div class="wi"><span class="ph">Image coming soon</span></div></div></div></section></div>
+<script>(function(){var tb=document.querySelectorAll('.wtabs button'),pn=document.querySelectorAll('.wsec .wstage');tb.forEach(function(b,k){b.addEventListener('click',function(){tb.forEach(function(x,j){x.classList.toggle('on',j===k);x.setAttribute('aria-selected',j===k?'true':'false')});pn.forEach(function(p,j){p.hidden=j!==k})})});
+var mq=window.matchMedia('(max-width:839px)');
+pn.forEach(function(st){var wr=st.querySelector('.wslides'),nv=st.querySelector('.wnav2'),ss=st.querySelectorAll('.ws'),bs=st.querySelectorAll('.wnav2 li button'),cur=0,lock=0;if(!nv)return;
 function mark(i){cur=i;ss.forEach(function(s,k){s.classList.toggle('on',k===cur)});bs.forEach(function(b,k){b.classList.toggle('on',k===cur);if(k===cur){b.setAttribute('aria-current','true');if(mq.matches){nv.scrollTo({left:b.offsetLeft-nv.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}else b.removeAttribute('aria-current')})}
 function go(i){i=(i+ss.length)%ss.length;mark(i);if(mq.matches){lock=Date.now();wr.scrollTo({left:ss[i].offsetLeft-ss[0].offsetLeft,behavior:'smooth'})}}
 bs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
 st.querySelectorAll('.wa').forEach(function(a){a.addEventListener('click',function(){go(cur+ +a.dataset.d)})});
-st.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){go(cur+1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){go(cur-1)}});
+st.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){go(cur+1)}else if(e.key==='ArrowUp'){go(cur-1)}});
 wr.addEventListener('scroll',function(){if(!mq.matches||Date.now()-lock<700)return;var w=ss[1].offsetLeft-ss[0].offsetLeft;var i=Math.round(wr.scrollLeft/w);if(i!==cur)mark(Math.max(0,Math.min(ss.length-1,i)))},{passive:true});
-})();</script>
-<div class="lbl"><br>Experience</div>
-<div class="co"><div class="ch"><h3>Wavve Inc.</h3><span class="d">2022 — Now</span></div><div class="loc">Seoul, South Korea · Full-time</div><div class="role"><h4>Product &amp; Design Lead</h4><ul><li><b>Cross-Functional Team Leadership</b><span class="ld">Manage a multidisciplinary team of product managers, product designers, and visual designers, combining team leadership with hands-on product management and design expertise. Earned the highest leadership performance rating in 2025.</span></li><li><b>Wavve Live Golf Launch | 2026</b><span class="ld">Launched live streaming, VOD, and highlight clips for golf, supporting Wavve’s expansion into live sports.</span></li><li><b>Wavve TV Redesign | 2025</b><span class="ld">Directed a complete redesign of Wavve’s Smart TV experience for lean-back viewing and remote-control navigation.</span></li></ul><h4>Ad Business TF Lead</h4><ul><li><span class="ld">Led a company-wide task force driving Wavve’s transition to an ad-supported business model.</span></li><li><b>AVOD Launch &amp; Ad Platform Integration | 2025</b><span class="ld">Launched an ad-supported subscription tier and enhanced the ad playback experience. Unified Wavve and TVING ad operations through TAS and AI Ad-Marker integration and a new ad management system.</span></li><li><b>Transitioned Live channels to FAST (Free Ad-supported Streaming TV channels) | 2025</b><span class="ld">Redesigned the live streaming experience and transitioned live channels to FAST (Free Ad-supported Streaming TV channels).</span></li><li><b>New Ad Product Development | 2025</b><span class="ld">Developed new ad formats for Wavve, including display ads, in-stream video ads, product ads matched to the content being watched, pause-screen ads, and app launch ads.</span></li></ul><h4>Senior Product Manager</h4><ul><li><b>Content Discovery Redesign | 2024</b><span class="ld">Redesigned Wavve's content discovery experience by restructuring Home and Category navigation, improving content findability, engagement, and personalized recommendations.</span></li><li><b>In-Vehicle Streaming Launches | 2023</b><span class="ld">Managed the launch of Wavve’s in-vehicle streaming service on Hyundai Motor’s in-vehicle infotainment (IVI) platform and Mercedes-Benz’s Android Automotive OS (AAOS) platform.</span></li></ul></div></div>
-<div class="co"><div class="ch"><h3>Paramount International</h3><span class="d">2019 — 2022</span></div><div class="loc">New York, New York, United States · Full-time</div><div class="role"><h4>Senior Product Designer</h4><ul><li><b>User Experience Design</b><span class="ld">Designed sports streaming experiences across mobile, web, and TV platforms.</span></li><li><b>CBS Sports | Watch Experience | 2022</b><span class="ld">Led app experience design across mobile and connected TV, from wireframes and prototypes through user testing.</span></li><li><b>CBS Sports | Super Bowl Live Experience | 2019-2022</b><span class="ld">Designed the Super Bowl live streaming experience for TV platforms.</span></li><li><b>CBS Sports | NFL Highlights &amp; Sports Categories | 2021</b><span class="ld">Led the design of NFL highlights and redesigned sports category pages to improve usability and content discovery.</span></li><li><b>CBS Sports | Design System | 2019-2022</b><span class="ld">Helped develop shared design standards and components to create a consistent experience across CBS Sports products.</span></li></ul></div></div>
-<div class="co"><div class="ch"><h3>Dentsu Creative</h3><span class="d">2012 — 2019</span></div><div class="loc">New York, New York, United States · Full-time</div><div class="role"><h4>Associate Creative Director</h4><ul><li><b>Creative Direction &amp; Team Management</b><span class="ld">Define creative direction and lead project teams from concept through delivery.</span></li><li><b>NBCUniversal | Inventing the Future of TV</b><span class="ld">Led the development of “TV Everywhere” apps across networks and platforms, creating a unified design framework to improve the viewing experience.</span></li><li><b>Zwilling GmbH | Global E-commerce Launch</b><span class="ld">Won the pitch and established a unified design system, bringing Zwilling’s brands together on a global e-commerce platform.</span></li><li><b>La Prairie | Swiss Ice Crystal Global Launch</b><span class="ld">Led the global product launch campaign, combining immersive brand experiences and social films to drive engagement and sales.</span></li><li><b>Brown Brothers Harriman | Private Banking Portal</b><span class="ld">Developed a responsive design system for a new private banking portal to enhance the client experience.</span></li></ul></div></div>
-<div class="co"><div class="ch"><h3>EURO RSCG</h3><span class="d">2009</span></div><div class="loc">Seoul, South Korea · Full-time</div><div class="role"><h4>Creative Director</h4><ul><li><b>Concept Development &amp; Production Management</b><span class="ld">Develop creative concepts and lead end-to-end production, from initial ideation through final delivery.</span></li><li><b>Mercedes-Benz | GLK Lifestyle Campaign</b><span class="ld">Led the launch campaign for the new GLK-Class, partnering with 12 trendsetting venues across Seoul to strengthen brand visibility and audience engagement.</span></li><li><b>LG Electronics | Complete Cleanic Campaign</b><span class="ld">Developed an interactive storytelling campaign featuring five personas, each showcasing how LG vacuum cleaners support a cleaner, healthier lifestyle. Led concept development and oversaw production.</span></li></ul></div></div>
-<div class="co"><div class="ch"><h3>Cheil Worldwide Inc.</h3><span class="d">2008 — 2009</span></div><div class="role"><h4>Art Director</h4><ul><li><b>Concept Development &amp; Production Management</b><span class="ld">Develop creative concepts and oversee production from initial ideas through final delivery.</span></li><li><b>Samsung | Global Website Redesign</b><span class="ld">Led art direction for the global Samsung.com redesign, creating engaging product landing experiences.</span></li><li><b>Samsung | Beijing Olympics Microsite</b><span class="ld">Developed and managed a sponsorship microsite to strengthen Samsung’s brand presence during the Olympic Games.</span></li><li><b>Samsung Mobile | Wow Manifesto Campaign</b><span class="ld">Directed an award-winning global digital campaign, combining social platforms and user-generated content to build brand awareness and engagement.</span></li><li><b>Samsung | Urban Living Project</b><span class="ld">Led art direction for an LCD TV campaign, connecting technology with modern urban lifestyles.</span></li><li><b>Samsung | Cannes Ad Awards Seminar Film</b><span class="ld">Created “Humanizing Technology: A Day in the Life of a Mobile Phone,” showcasing the role of Samsung technology in everyday life.</span></li></ul></div></div>
+});})();</script>
+</div>
+<div class="hello" id="contact"><h2>Say hello.</h2><div class="hcontact hc2"><a class="cr" href="mailto:yoonjeekang@gmail.com"><span>yoonjeekang@gmail.com</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="0.5"></rect><path d="M1.8 4l6.2 5 6.2-5"></path></svg></a><a class="cr" href="tel:+13473835894"><span>+1 347 383 5894</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9"></rect><rect x="1.5" y="3.5" width="5" height="4"></rect><path d="M6.5 5.5h8M1.5 9.5h13"></path></svg></a><a class="cr" href="tel:+821075974845"><span>+82 10 7597 4845</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9"></rect><circle cx="8" cy="8" r="2.2"></circle><path d="M5.8 8a1.1 1.1 0 0 1 2.2 0a1.1 1.1 0 0 0 2.2 0"></path><path d="M3.2 5.2l.9.9M12.8 5.2l-.9.9M3.2 10.8l.9-.9M12.8 10.8l-.9-.9"></path></svg></a><a class="cr" href="https://www.linkedin.com/in/yoonjee-kang-7599b330"><span>LinkedIn</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M5 7v4.5"></path><circle cx="5" cy="4.9" r="0.35" fill="currentColor"></circle><path d="M7.8 11.5V7M7.8 9.2c0-1.4.8-2.2 1.9-2.2s1.8.7 1.8 2v2.5"></path></svg></a></div></div>
 
-<div class="lbl" style="margin-top:22px;margin-bottom:0">Education</div>
-<div class="edu"><b>MA, Interactive Media</b><span>University of the Arts London, London College of Communication</span></div>
-<div class="edu"><b>BA, Visual Communication Design</b><span>Dankook University</span></div><div class="hello" id="contact"><h2>Say hello.</h2><div class="hcontact hc2"><a class="cr" href="mailto:yoonjeekang@gmail.com"><span>yoonjeekang@gmail.com</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="0.5"></rect><path d="M1.8 4l6.2 5 6.2-5"></path></svg></a><a class="cr" href="tel:+13473835894"><span>+1 347 383 5894</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9"></rect><rect x="1.5" y="3.5" width="5" height="4"></rect><path d="M6.5 5.5h8M1.5 9.5h13"></path></svg></a><a class="cr" href="tel:+821075974845"><span>+82 10 7597 4845</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9"></rect><circle cx="8" cy="8" r="2.2"></circle><path d="M5.8 8a1.1 1.1 0 0 1 2.2 0a1.1 1.1 0 0 0 2.2 0"></path><path d="M3.2 5.2l.9.9M12.8 5.2l-.9.9M3.2 10.8l.9-.9M12.8 10.8l-.9-.9"></path></svg></a><a class="cr" href="https://www.linkedin.com/in/yoonjee-kang-7599b330"><span>LinkedIn</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M5 7v4.5"></path><circle cx="5" cy="4.9" r="0.35" fill="currentColor"></circle><path d="M7.8 11.5V7M7.8 9.2c0-1.4.8-2.2 1.9-2.2s1.8.7 1.8 2v2.5"></path></svg></a></div></div>
 </div></main><script>
 (function(){var r=document.documentElement,b=document.getElementById('tt');
 function a(d){r.classList.toggle('dark',d);b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
-var d=false;try{d=localStorage.getItem('yk-theme')==='dark'}catch(e){}a(d);
-b.addEventListener('click',function(){d=!d;a(d);try{localStorage.setItem('yk-theme',d?'dark':'light')}catch(e){}});})();
-</script><script>
-(function(){var t=document.querySelector('.top'),h=document.querySelector('.hero');if(!t||!h||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(e){t.classList.toggle('scrolled',!e[0].isIntersecting)},{rootMargin:'-64px 0px 0px 0px'}).observe(h);})();
+var d=true;try{d=localStorage.getItem('yk-theme-work')!=='light'}catch(e){}a(d);
+b.addEventListener('click',function(){d=!d;a(d);try{localStorage.setItem('yk-theme-work',d?'dark':'light')}catch(e){}});})();
 </script></body></html>
