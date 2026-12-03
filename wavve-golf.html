@@ -371,9 +371,14 @@ html.dark,html.dark body{background:#0b0b0b!important}
 ::view-transition-group(golf-media){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
 ::view-transition-old(golf-media),::view-transition-new(golf-media){animation-duration:.5s;height:100%;object-fit:cover}
 @keyframes vtout{to{opacity:0}}
-@keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+@keyframes vtin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-.cs{padding-top:72px!important}
+.top-in{max-width:1600px!important;padding-left:48px!important;padding-right:48px!important}
+@media (max-width:1199px){.top-in{padding-left:24px!important;padding-right:24px!important}}
+@media (max-width:839px){.top-in{padding-left:16px!important;padding-right:16px!important}}
+.top nav a[aria-current="page"]{text-decoration:none}
+.cs{padding-top:96px!important}
+.cs-media + .cs-meta{margin-top:40px}
 .cs-back{display:inline-flex;align-items:center;gap:8px;font-size:9pt;color:#777;text-decoration:none;padding:12px 0;margin:0 0 24px}
 .cs-back:hover{color:#111}
 .cs-meta{font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:#888;margin:0 0 12px}
@@ -411,11 +416,10 @@ html.dark,html.dark body{background:#0b0b0b!important}
 @media (max-width:599px){.cs-facts{grid-template-columns:1fr 1fr}.cs-list li{grid-template-columns:1fr;gap:4px}.cs-next a{font-size:13pt}}
 </style></head><body><header class="top scrolled"><div class="top-in"><a class="logo" href="index.html" aria-label="Yoonjee Kang, home"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="work.html">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
 <main id="doc"><div class="pg cs">
-<a class="cs-back cs-in" href="work.html" style="animation-delay:.05s"><span aria-hidden="true">&#8592;</span> Work</a>
+<figure class="cs-media"><div class="fr"><img src="assets/wavve-golf-flow.webp" alt="User flow: golf hub, tour pages, live detail, leaderboard, and player scorecards"></div><figcaption class="cs-in" style="animation-delay:.45s">User flow. From the golf hub to tour pages, live detail, leaderboard, and player scorecards.</figcaption></figure>
 <p class="cs-meta cs-in" style="animation-delay:.1s">Wavve Inc. · Live sports streaming · 2026</p>
 <h1 class="cs-in" style="animation-delay:.15s">Wavve Golf</h1>
 <p class="cs-lede cs-in" style="animation-delay:.2s">A golf hub inside an OTT app, built for viewers who leave the game on.</p>
-<figure class="cs-media"><div class="fr"><img src="assets/wavve-golf-flow.webp" alt="User flow: golf hub, tour pages, live detail, leaderboard, and player scorecards"></div><figcaption class="cs-in" style="animation-delay:.45s">User flow. From the golf hub to tour pages, live detail, leaderboard, and player scorecards.</figcaption></figure>
 <dl class="cs-facts cs-rv"><div><dt>Role</dt><dd>Product &amp; Design Lead</dd></div><div><dt>Timeline</dt><dd>Jan – Jun 2026</dd></div><div><dt>Platforms</dt><dd>Mobile app, PC, TV</dd></div></dl>
 <p class="cs-intro cs-rv">Golf was a new vertical for Wavve. I led the launch of a golf hub for the KLPGA and KPGA tours: live channels, real-time tournament data, and highlight clips. Three months from kickoff to the season opener.</p>
 <section class="cs-sec cs-rv"><div class="lbl">The challenge</div><ul class="cs-list"><li><b>New vertical, fixed deadline.</b><span>Live before the domestic season opener, Apr 2.</span></li><li><b>Lean-back viewers.</b><span>They leave the game on and look up for the decisive moments. They need rank and score, not stats.</span></li><li><b>Three platforms at once.</b><span>Mobile, PC, and TV, with tournament data from a third party.</span></li><li><b>No fixed end time.</b><span>Playoffs run past the scheduled slot.</span></li></ul></section>
