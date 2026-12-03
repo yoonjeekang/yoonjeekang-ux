@@ -372,6 +372,8 @@ html.dark,html.dark body{background:#0b0b0b!important}
 /* ---- go-dark to work ---- */
 .yk-go-dark{position:fixed;inset:0;z-index:100;background:#0b0b0b;opacity:0;pointer-events:none;transition:opacity .45s cubic-bezier(.4,0,.2,1)}
 .yk-go-dark.on{opacity:1}
+#doc,.hero{transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .4s ease}
+html.yk-leave #doc,html.yk-leave .hero{transform:translateY(-32px);opacity:0}
 </style></head><body><header class="top"><div class="top-in"><a class="logo" href="#top" aria-label="Yoonjee Kang, back to top"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="work.html">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
 <main id="doc">
 <div class="herobg" id="top"><section class="hero"><img class="hbg hbg-light" src="assets/hero.jpg?v=13" alt="Portrait of Yoonjee Kang"><img class="hbg hbg-dark" src="assets/hero-dark.jpg?v=19" alt="Portrait of Yoonjee Kang">
@@ -405,10 +407,10 @@ new IntersectionObserver(function(e){t.classList.toggle('scrolled',!e[0].isInter
 (function(){var a=document.querySelectorAll('a[href="work.html"]');
 function go(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  e.preventDefault();var h=this.href,o=document.createElement('div');o.className='yk-go-dark';document.body.appendChild(o);
- var t=document.querySelector('.top');if(t)t.style.viewTransitionName='none';
+ var t=document.querySelector('.top');if(t)t.style.viewTransitionName='none';document.documentElement.classList.add('yk-leave');
  requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('on')})});
  setTimeout(function(){location.href=h},460)}
 for(var i=0;i<a.length;i++)a[i].addEventListener('click',go);
-addEventListener('pageshow',function(){var o=document.querySelectorAll('.yk-go-dark');for(var i=0;i<o.length;i++)o[i].remove();var t=document.querySelector('.top');if(t)t.style.viewTransitionName=''});
+addEventListener('pageshow',function(){document.documentElement.classList.remove('yk-leave');var o=document.querySelectorAll('.yk-go-dark');for(var i=0;i<o.length;i++)o[i].remove();var t=document.querySelector('.top');if(t)t.style.viewTransitionName=''});
 })();
 </script></body></html>
