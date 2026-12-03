@@ -69,6 +69,11 @@
 
   /* Motion */
   --yk-dur: .25s; --yk-ease: ease;
+  --yk-dur-out: .25s;   /* page leaving: opacity to 0 */
+  --yk-dur-in:  .45s;   /* page arriving: opacity from 0, .1s delay */
+  --yk-dur-morph: .5s;  /* shared element (image) moving between pages */
+  --yk-ease-morph: cubic-bezier(.2,.7,.2,1);
+  --yk-dim: .35;        /* inactive items in the case-study project menu */
 }
 
 .dark{

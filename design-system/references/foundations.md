@@ -22,7 +22,7 @@ The hero surface must be the exact value of the photo background. If the photo c
 
 ## Typography
 
-- **Display:** Source Serif 4, italic, weight 400, letter-spacing -0.01em. Use it for the name, section headings like company names, "Say hello." and drop caps.
+- **Display:** Source Serif 4, italic, weight 400, letter-spacing -0.01em. Use it for the name, section headings like company names, "Say hello.", drop caps, the top bar links and the Work project menu.
 - **Body:** Inter 400, 500 for emphasis, 600 for small headings.
 - **Google Fonts:** `family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Inter:wght@400;500;600`
 
