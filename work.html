@@ -422,7 +422,9 @@ body{margin:0}
  .sx-subs{margin-top:16px}
  .sx-media{width:100%;justify-self:stretch;border-radius:16px}
  .sx-nav{justify-self:stretch;flex-direction:row;align-items:center;gap:0}
- .sx-nav ul{flex-direction:row;flex:1;justify-content:space-between;gap:8px}
+ .sx-nav ul{flex-direction:row;flex:1;justify-content:flex-start;gap:24px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;white-space:nowrap}
+ .sx-nav ul::-webkit-scrollbar{display:none}
+ .sx-n{white-space:nowrap}
  .sx-n{font-size:14px;min-height:48px}
  .sx-ch{display:none}
 }
@@ -439,13 +441,13 @@ body{margin:0}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body><header class="top scrolled"><div class="top-in"><a class="logo" href="index.html" aria-label="Yoonjee Kang, home"><img src="assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav aria-label="Main"><a href="work.html" aria-current="page">Work</a><button type="button" id="tt" class="tt" aria-label="Switch to dark mode"><svg class="ico-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="ico-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg></button></nav></div></header>
 <main id="doc">
-<section class="sx" id="sx" aria-label="Work" style="--n:3">
+<section class="sx" id="sx" aria-label="Work" style="--n:7">
 <div class="sx-stage sx-in">
- <div class="sx-left"><div class="sx-t on" data-i="0" aria-hidden="false"><h2>Wavve</h2><p class="sx-cat">Streaming platform · Leadership · 2026</p><p class="sx-org">Wavve Inc.</p><ul class="sx-subs"><li><a href="wavve-golf.html">Golf</a></li><li>ADs</li><li>TV</li><li>IVI</li></ul></div><div class="sx-t" data-i="1" aria-hidden="true"><h2>CBS Sports</h2><p class="sx-cat">Streaming product design · 2022</p><p class="sx-org">Paramount International</p></div><div class="sx-t" data-i="2" aria-hidden="true"><h2>NBCUniversal</h2><p class="sx-cat">Streaming product design · 2018</p><p class="sx-org">Dentsu Creative</p></div></div>
- <div class="sx-media"><div class="sx-m on sx-golf" data-i="0"><a href="wavve-golf.html" aria-label="Wavve case study" class="sx-lk"><img src="assets/wavve-golf-flow.webp" alt="Wavve Golf live streaming flow" loading="eager"></a></div><div class="sx-m sx-ph" data-i="1"><span class="sx-soon">Image coming soon</span></div><div class="sx-m sx-ph" data-i="2"><span class="sx-soon">Image coming soon</span></div></div>
+ <div class="sx-left"><div class="sx-t on" data-i="0" aria-hidden="false"><h2>Wavve Golf</h2><p class="sx-cat">Live sports streaming · 2026</p><p class="sx-org">Wavve Inc.</p></div><div class="sx-t" data-i="1" aria-hidden="true"><h2>Wavve ADs</h2><p class="sx-cat">TF leadership / Advertising · 2025</p><p class="sx-org">Wavve Inc.</p></div><div class="sx-t" data-i="2" aria-hidden="true"><h2>Wavve TV</h2><p class="sx-cat">TV user experience design · 2025</p><p class="sx-org">Wavve Inc.</p></div><div class="sx-t" data-i="3" aria-hidden="true"><h2>Wavve IVI</h2><p class="sx-cat">In-vehicle user experience design · 2024</p><p class="sx-org">Wavve Inc.</p></div><div class="sx-t" data-i="4" aria-hidden="true"><h2>CBS Sports</h2><p class="sx-cat">Streaming product design · 2022</p><p class="sx-org">Paramount International</p></div><div class="sx-t" data-i="5" aria-hidden="true"><h2>NBCUniversal</h2><p class="sx-cat">Streaming product design · 2018</p><p class="sx-org">Dentsu Creative</p></div><div class="sx-t" data-i="6" aria-hidden="true"><h2>Zwilling</h2><p class="sx-cat">Global e-commerce site and iOS app</p></div></div>
+ <div class="sx-media"><div class="sx-m on sx-golf" data-i="0"><a href="wavve-golf.html" aria-label="Wavve Golf case study" class="sx-lk"><img src="assets/wavve-golf-flow.webp" alt="Wavve Golf live streaming flow" loading="eager"></a></div><div class="sx-m sx-ph" data-i="1"><span class="sx-soon">Image coming soon</span></div><div class="sx-m sx-ph" data-i="2"><span class="sx-soon">Image coming soon</span></div><div class="sx-m sx-ph" data-i="3"><span class="sx-soon">Image coming soon</span></div><div class="sx-m sx-ph" data-i="4"><span class="sx-soon">Image coming soon</span></div><div class="sx-m sx-ph" data-i="5"><span class="sx-soon">Image coming soon</span></div><div class="sx-m" data-i="6"><img src="assets/zwilling-cover.webp" alt="Zwilling" loading="eager"></div></div>
  <nav class="sx-nav" aria-label="Projects">
   <button type="button" class="sx-ch" data-d="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <ul><li><button type="button" class="sx-n on" data-i="0" aria-current="true">Wavve</button></li><li><button type="button" class="sx-n" data-i="1">CBS Sports</button></li><li><button type="button" class="sx-n" data-i="2">NBCUniversal</button></li></ul>
+  <ul><li><button type="button" class="sx-n on" data-i="0" aria-current="true">Wavve Golf</button></li><li><button type="button" class="sx-n" data-i="1">Wavve ADs</button></li><li><button type="button" class="sx-n" data-i="2">Wavve TV</button></li><li><button type="button" class="sx-n" data-i="3">Wavve IVI</button></li><li><button type="button" class="sx-n" data-i="4">CBS Sports</button></li><li><button type="button" class="sx-n" data-i="5">NBCUniversal</button></li><li><button type="button" class="sx-n" data-i="6">Zwilling</button></li></ul>
   <button type="button" class="sx-ch" data-d="1" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </nav>
 </div>
@@ -462,7 +464,7 @@ function top0(){return sx.getBoundingClientRect().top+scrollY-(parseFloat(getCom
 function set(i){if(i===cur)return;cur=i;
  for(var k=0;k<n;k++){var on=k===i;T[k].classList.toggle('on',on);T[k].setAttribute('aria-hidden',on?'false':'true');M[k].classList.toggle('on',on);N[k].classList.toggle('on',on);if(on)N[k].setAttribute('aria-current','true');else N[k].removeAttribute('aria-current');
   var a=M[k].querySelector('a');if(a)a.tabIndex=on?0:-1;var s=T[k].querySelectorAll('a');for(var j=0;j<s.length;j++)s[j].tabIndex=on?0:-1}
- C[0].disabled=i===0;C[1].disabled=i===n-1}
+ C[0].disabled=i===0;C[1].disabled=i===n-1;var ul=N[i].closest('ul');if(ul&&ul.scrollWidth>ul.clientWidth){ul.scrollTo({left:N[i].offsetLeft-16,behavior:'smooth'})}}
 function onScroll(){var p=(scrollY-top0())/range();p=Math.min(.999,Math.max(0,p));set(Math.floor(p*n))}
 function go(i){i=Math.max(0,Math.min(n-1,i));var y=top0()+range()*(i+.5)/n;
  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollTo({top:Math.round(y),behavior:rm?'auto':'smooth'});set(i)}
