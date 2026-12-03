@@ -383,6 +383,8 @@ body{margin:0}
 .sx-m img,.sx-m video{width:100%;height:100%;object-fit:cover;display:block}
 .sx-lk{display:block;width:100%;height:100%}
 .sx-golf{view-transition-name:golf-media}
+.sx-nav{view-transition-name:projnav}.sx-t.on[data-i="0"]{view-transition-name:projtitle}
+::view-transition-group(projnav),::view-transition-old(projnav),::view-transition-new(projnav),::view-transition-group(projtitle),::view-transition-old(projtitle),::view-transition-new(projtitle){animation:none}
 .sx-ph{display:flex;align-items:center;justify-content:center;background:#e6e6e6}
 .sx-soon{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#888}
 .sx-nav{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
@@ -469,6 +471,7 @@ function go(i){i=Math.max(0,Math.min(n-1,i));var y=top0()+range()*(i+.5)/n;
 for(var k=0;k<n;k++)(function(k){N[k].addEventListener('click',function(){go(k)})})(k);
 C[0].addEventListener('click',function(){go(cur-1)});C[1].addEventListener('click',function(){go(cur+1)});
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+var h=/^#p(\d)$/.exec(location.hash);if(h){var hi=Math.min(n-1,+h[1]);scrollTo(0,Math.round(top0()+range()*(hi+.5)/n));set(hi)}
 })();
 </script><script>
 (function(){var r=document.documentElement,b=document.getElementById('tt');
