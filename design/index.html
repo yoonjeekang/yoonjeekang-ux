@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design — Yoonjee Kang</title><meta name="description" content="Selected brand, campaign and product design work by Yoonjee Kang.">
+<meta property="og:title" content="Design — Yoonjee Kang"><meta property="og:description" content="Selected brand, campaign and product design work by Yoonjee Kang.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}
+html{background:#0b0b0b;color-scheme:dark}
+body{margin:0;background:#0b0b0b;color:#F1F3F6;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.dz-top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;mix-blend-mode:difference;pointer-events:none}
+.dz-top a{pointer-events:auto;text-decoration:none}
+.dz-logo img{width:51px;height:44px;filter:invert(1)}
+.dz-nav{font-size:13px;letter-spacing:.02em;color:#fff}
+.dz-nav a{display:inline-flex;align-items:center;min-height:48px}
+.dz-lbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#737985;margin:0 0 16px}
+.dz-in{opacity:0;animation:dzin .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes dzin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:dzout .25s ease both}
+::view-transition-new(root){animation:dzfade .45s ease .1s both}
+@keyframes dzout{to{opacity:0}} @keyframes dzfade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.dz-in{opacity:1;animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (max-width:839px){.dz-top{padding:12px 16px}}
+
+.dx-hero{min-height:72vh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 24px 48px}
+.dx-hero h1{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(64px,12vw,176px);line-height:.95;letter-spacing:-.02em;margin:0 0 24px}
+.dx-hero .dz-lbl{font-family:Inter,sans-serif;font-size:9px;line-height:1.5;color:#737985;margin:0 0 16px}
+.dx-hero p:not(.dz-lbl){font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.45;color:#C9CCD2;margin:0;max-width:30em}
+.dx-meta{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.dx-count{font-size:13px;color:#737985}
+.dx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.dx-grid li{opacity:0;animation:dzin .8s cubic-bezier(.2,.7,.2,1) forwards}
+.dx-t{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#16181b;text-decoration:none}
+.dx-t img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.dx-cap{position:absolute;left:0;right:0;bottom:0;padding:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.dx-cap b{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.2}
+.dx-cap span{font-size:12px;color:#C9CCD2;text-align:right}
+.dx-t:hover img,.dx-t:focus-visible img{transform:scale(1.04);filter:brightness(.8)}
+.dx-t:hover .dx-cap,.dx-t:focus-visible .dx-cap{opacity:1;transform:none}
+.dx-t:focus-visible{outline:2px solid #F1F3F6;outline-offset:-2px}
+.dx-foot{padding:96px 24px 48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:#737985}
+.dx-foot a{color:#C9CCD2;text-decoration:none}
+@media (hover:none){.dx-cap{opacity:1;transform:none}}
+@media (max-width:1199px){.dx-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:839px){.dx-hero{min-height:64vh;padding:96px 16px 32px}.dx-hero p:not(.dz-lbl){font-size:17px}.dx-grid{grid-template-columns:1fr}.dx-cap{padding:16px;opacity:1;transform:none}.dx-cap b{font-size:20px}.dx-foot{padding:64px 16px 32px}}
+@media (prefers-reduced-motion:reduce){.dx-grid li{opacity:1;animation:none}}
+</style></head><body>
+<header class="dz-top"><a class="dz-logo" href="../design/" aria-label="Design index"><img src="../assets/logo-yk.png?v=2" alt="yk." width="51" height="44"></a><nav class="dz-nav" aria-label="Design"><span>Design</span></nav></header>
+<main>
+<section class="dx-hero"><p class="dz-lbl dz-in">Selected design work</p><div class="dx-meta"><div><h1 class="dz-in" style="animation-delay:.05s">Design</h1><p class="dz-in" style="animation-delay:.12s">Brand, campaign and product design for global clients, made in New York and Seoul.</p></div><span class="dx-count dz-in" style="animation-delay:.18s">15 projects</span></div></section>
+<ul class="dx-grid"><li style="animation-delay:0.15s"><a class="dx-t" href="cbs-sports/"><img src="img/covers/01.webp" alt="CBS Sports" width="800" height="450" loading="eager"><span class="dx-cap"><b>CBS Sports</b><span>Streaming experience &amp; design system</span></span></a></li><li style="animation-delay:0.19s"><a class="dx-t" href="zwilling/"><img src="img/covers/02.webp" alt="Zwilling" width="800" height="450" loading="eager"><span class="dx-cap"><b>Zwilling</b><span>Global e-commerce site and iOS app</span></span></a></li><li style="animation-delay:0.23s"><a class="dx-t" href="nbcuniversal/"><img src="img/covers/03.webp" alt="NBCUniversal" width="800" height="450" loading="eager"><span class="dx-cap"><b>NBCUniversal</b><span>TV Everywhere: inventing the future of TV</span></span></a></li><li style="animation-delay:0.27s"><a class="dx-t" href="brown-brothers-harriman/"><img src="img/covers/04.webp" alt="Brown Brothers Harriman" width="800" height="450" loading="eager"><span class="dx-cap"><b>Brown Brothers Harriman</b><span>Private banking portal</span></span></a></li><li style="animation-delay:0.31s"><a class="dx-t" href="comedy-central/"><img src="img/covers/05.webp" alt="Comedy Central" width="800" height="450" loading="eager"><span class="dx-cap"><b>Comedy Central</b><span>iOS apps</span></span></a></li><li style="animation-delay:0.35s"><a class="dx-t" href="la-prairie/"><img src="img/covers/07.webp" alt="La Prairie" width="800" height="450" loading="eager"><span class="dx-cap"><b>La Prairie</b><span>Swiss Ice Crystal global product launch</span></span></a></li><li style="animation-delay:0.39s"><a class="dx-t" href="mercedes-benz/"><img src="img/covers/12.webp" alt="Mercedes-Benz" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Mercedes-Benz</b><span>New GLK Class launch campaign</span></span></a></li><li style="animation-delay:0.43s"><a class="dx-t" href="sothebys/"><img src="img/covers/15.webp" alt="Sotheby’s" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Sotheby’s</b><span>Digital strategy</span></span></a></li><li style="animation-delay:0.47s"><a class="dx-t" href="lg-electronics/"><img src="img/covers/16.webp" alt="LG Electronics" width="800" height="450" loading="lazy"><span class="dx-cap"><b>LG Electronics</b><span>The Complete Cleanic</span></span></a></li><li style="animation-delay:0.51s"><a class="dx-t" href="samsung-tobi/"><img src="img/covers/17.webp" alt="Samsung Mobile: ToBi" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Samsung Mobile: ToBi</b><span>Play with ToBi</span></span></a></li><li style="animation-delay:0.55s"><a class="dx-t" href="samsung-com/"><img src="img/covers/18.webp" alt="Samsung.com" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Samsung.com</b><span>Global Samsung.com renewal</span></span></a></li><li style="animation-delay:0.59s"><a class="dx-t" href="beijing-olympics/"><img src="img/covers/19.webp" alt="Beijing Olympics" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Beijing Olympics</b><span>Olympic sponsorship</span></span></a></li><li style="animation-delay:0.63s"><a class="dx-t" href="samsung-f300/"><img src="img/covers/20.webp" alt="Samsung Mobile: F300" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Samsung Mobile: F300</b><span>The Twins</span></span></a></li><li style="animation-delay:0.67s"><a class="dx-t" href="samsung-lcd-tv/"><img src="img/covers/21.webp" alt="Samsung LCD TV Series" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Samsung LCD TV Series</b><span>Urban Living Project</span></span></a></li><li style="animation-delay:0.71s"><a class="dx-t" href="samsung-wow/"><img src="img/covers/22.webp" alt="Samsung Mobile: Wow!" width="800" height="450" loading="lazy"><span class="dx-cap"><b>Samsung Mobile: Wow!</b><span>Wow! manifesto campaign</span></span></a></li></ul>
+<footer class="dx-foot"><span>Yoonjee Kang</span><a href="mailto:yoonjeekang@gmail.com">yoonjeekang@gmail.com</a></footer>
+</main>
+</body></html>
